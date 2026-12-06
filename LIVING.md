@@ -465,6 +465,15 @@ The 80% on explanation is an inherent ambiguity — gpt-oss-120b and hermes-3-40
 
 ## Changelog
 
+### v1.3.1 (2026-12-07)
+- Integrity pass: math category corrected to 0/5, vacuous top-3 claim removed, near-duplicate prompts disclosed
+- Added keyword/kNN/TF-IDF/majority baselines; learned router is not significantly better than keyword/kNN on 30 prompts
+- Withdrawn the stale federated 70-91% table; report protocol + analytic epsilon only
+- Latency corrected: 22ms MPS / 34.5ms CPU
+- Released `data/` (224 training examples, 30-prompt benchmark, split, routing log)
+- Learned router alias resolution (`model_aliases.json`); serving test coverage
+- Added DP-FedRouter RouterBench harness and paper (`paper/dp_fedrouter.pdf`)
+
 ### v1.3.0 (2026-07-07)
 - Phase 3: Learned Router with ModernBERT classifier
   - `training.py` — fine-tuning pipeline, expand_dataset, weighted cross-entropy, cosine scheduler
