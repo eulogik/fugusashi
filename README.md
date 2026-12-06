@@ -44,12 +44,25 @@
 |--------|----------|---------------|---------|
 | Random (baseline) | 33.3% | 0.9× | <1ms |
 | Cost-Only (baseline) | 36.7% | 1.0× | <1ms |
-| **ModernBERT Learned (held-out, n=30)** | **80.0%** | **2.2×** | 22ms |
-| Federated (3 clients)† | 85.0%† | 2.3× | — |
+| TF-IDF + logistic regression | 73.3% | 2.0× | 1ms |
+| Keyword router (zero training) | 76.7% | 2.1× | 0.4ms |
+| **ModernBERT Learned (held-out, n=30)** | **80.0%** | **2.2×** | 22ms MPS / 35ms CPU |
+| kNN over frozen MiniLM embeddings | 83.3% | 2.3× | 12ms |
 
-† *Preliminary simulated evaluation on 20 hand-curated prompts — too small to publish as a benchmark.*
+*Learned router: 24/30 correct on held-out prompts, 80.0% test accuracy (36/45), macro F1 0.83. Fisher's exact test p = 1.4 × 10⁻³ vs cost-only, but p = 1.00 vs the keyword and kNN baselines — the benchmark is small, and we report that rather than hide it. Wilson 95% CI [62.7%, 90.5%].*
 
-*Learned router: 24/30 correct on held-out prompts, 80.0% test accuracy (36/45), macro F1 0.83. Fisher's exact test p = 1.4 × 10⁻³ vs cost-only. Wilson 95% CI [62.7%, 90.5%].*
+The seed set, expanded set, held-out benchmark, split, and per-prompt routing log are in [`data/`](data/) and on [HuggingFace](https://huggingface.co/datasets/eulogik/fugusashi-preferences).
+
+### Reproduce the numbers
+
+```bash
+python experiments/reproduce_benchmark.py   # baseline table + routing log
+python experiments/routerbench/prepare.py --pkl routerbench_0shot.pkl
+python experiments/routerbench/run.py       # DP-FedRouter experiments
+python experiments/routerbench/plot.py      # utility-privacy figure
+```
+
+The RouterBench harness and the DP-FedRouter paper (`paper/dp_fedrouter.pdf`) are the follow-up to the v1.3 system paper: they measure the federated and differentially private routing tradeoff on a standard benchmark instead of a 30-prompt self-authored set.
 
 ![Benchmark Chart](paper/fig2_benchmark_results.png)
 
@@ -326,22 +339,22 @@ Outcomes are stored in `.fugusashi_data/outcomes.jsonl` — inspectable, shareab
 
 ```bash
 pip install fugusashi
-fugusashi benchmark                      # Default 20-sample dataset
+fugusashi benchmark                      # Default 30-sample held-out benchmark
 fugusashi benchmark --train --verbose    # With training data
 fugusashi benchmark --train --json       # JSON output
 fugusashi benchmark -d my_data.jsonl     # Custom dataset
 ```
 
-**Results:**
+**Results on the default 30-prompt held-out benchmark:**
 
-| Metric | Without Training | With Training |
+| Metric | Cost-only | Learned |
 |---|---|---|
-| Accuracy | 70% | **85%** |
-| Code accuracy | 60% | **90%** |
-| Strategy | 100% cost | 60% cost / 40% similarity |
-| Routing latency | <1ms | ~18ms |
+| Accuracy | 36.7% | **80.0%** |
+| Explanation accuracy | 0% | **80%** |
+| Strategy | 100% cost | 100% ensemble(learned) |
+| Routing latency | <1ms | 22ms MPS / 35ms CPU |
 
-*Note: measured on the default 20-sample benchmark set — preliminary results, not a published benchmark.*
+*The default benchmark is the released 30-prompt held-out set. Because all three models are free, the cost router picks the same model for 29/30 prompts; that is why the cost baseline is weak. A zero-training keyword router reaches 76.7% and kNN over frozen embeddings 83.3%, so the learned router's advantage over strong simple baselines is not statistically established at this sample size (see the paper).*
 
 Custom dataset format (JSONL):
 ```jsonl
@@ -407,7 +420,7 @@ fugusashi/
 
 This project is accompanied by a research paper:
 
-> **Fugusashi: Federated Learning of LLM Routing with Human-Interpretable Decisions**
+> **Fugusashi: Federated Learned LLM Routing with Interpretable Decisions**
 
 The paper introduces three contributions:
 1. **Federated routing learning** — collaborative model routing without data sharing
@@ -415,6 +428,8 @@ The paper introduces three contributions:
 3. **CMA-ES adaptation** — continuous evolution of routing weights
 
 📄 [Read the paper](https://github.com/eulogik/fugusashi/blob/main/paper/main.tex)
+
+**Follow-up benchmark:** [DP-FedRouter: An Open Benchmark for Differentially Private Federated LLM Routing](paper/dp_fedrouter.tex) measures the federated and DP tradeoff on RouterBench (35,189 prompts, 11 models) and reports where client-level DP helps and where it does not. Code: [`experiments/routerbench/`](experiments/routerbench/).
 
 ## Links
 

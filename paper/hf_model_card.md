@@ -111,10 +111,10 @@ color: blue
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow?style=flat-square&logo=huggingface)](https://huggingface.co/eulogik/fugusashi-v1.3)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![ModernBERT](https://img.shields.io/badge/Built%20with-ModernBERT-blueviolet?style=flat-square)](https://huggingface.co/microsoft/modernbert-base)
-[![CPU Inference](https://img.shields.io/badge/CPU%20Inference-22ms-brightgreen?style=flat-square)](https://github.com/eulogik/fugusashi/blob/main/paper/main.tex)
+[![MPS Inference](https://img.shields.io/badge/MPS%20Inference-22ms-brightgreen?style=flat-square)](https://github.com/eulogik/fugusashi/blob/main/paper/main.tex)
 [![80.0% Accuracy](https://img.shields.io/badge/Accuracy-80.0%25-red?style=flat-square)](https://github.com/eulogik/fugusashi/blob/main/paper/main.tex)
 
-**The world's first open-source, federated-learning-powered intelligent model orchestration engine** — selects the best LLM for every prompt with human-readable explanations, zero cost, and full privacy.
+**An open-source, federated-learning-ready intelligent model orchestration engine** — selects the best LLM for every prompt with human-readable explanations, zero cost, and full privacy.
 
 > "Like Sakana Fugu. But Free." 🐡
 
@@ -126,12 +126,12 @@ color: blue
 |--------|-------|
 | **Intelligent Dispatch Accuracy** | **80.0%** (24/30 held-out prompts, 3 models) |
 | **vs. Cost-Only Baseline** | **2.2× improvement** (80.0% vs 36.7%, Fisher's exact test p = 1.4 × 10⁻³) |
+| **vs. Simple Baselines** | Keyword 76.7%, kNN 83.3%; differences not significant (p = 1.00) |
 | **Test Accuracy** | 80.0% (36/45, macro F1 0.83) |
-| **Inference Latency** | 22ms median, 38ms p95 (M3 Pro, CPU) |
+| **Inference Latency** | 22ms median on MPS; 35ms on CPU (M3 Pro) |
 | **Training Time** | 163 seconds on CPU (Apple M3 Pro, 4 epochs) |
 | **Training Data** | 224 examples, 179/45 split, seed 42 |
-| Federated Accuracy (3 clients)† | 85.0%† with differential privacy (ε=1.8) |
-| **Federated Convergence** | 5 rounds to reach 80% of peak |
+| Federated Protocol | Client-level DP with analytic ε (simulated accuracy withdrawn pending re-run) |
 | **Models Supported** | 3+ open models via OpenRouter |
 
 † *Preliminary evaluation on 20 hand-curated prompts — too small to publish as a benchmark.*
@@ -220,7 +220,7 @@ Fugusashi uses a **lightweight 149M-parameter ModernBERT classifier** that:
 | **Epochs** | 10 with early stopping |
 | **Hardware** | Apple M3 Pro, 18GB RAM, CPU only |
 | **Training Time** | 163 seconds (4 epochs) |
-| **Per-Inference Latency** | 22ms median, 38ms p95 (forward pass) |
+| **Per-Inference Latency** | 22ms MPS / 35ms CPU median (forward pass) |
 
 ### Class Distribution
 
@@ -251,11 +251,10 @@ Random          ████░░░░░░░░░░░░░░░░░�
 Cost-Only       █████░░░░░░░░░░░░░░░░░  36.7%  ← Baseline
 Learned (Test)  █████████████████░░░░░  80.0%
 Learned (Held-Out)█████████████████░░░░  80.0%  ← Best learned
-Federated (3)   ██████████████████░░░░  85.0%†
 Always-Best     ██████████████████████  100%  ← Oracle
 ```
 
-**Key Insight:** The learned ModernBERT classifier **more than doubles** the accuracy of the simple cost-only baseline (80.0% vs 36.7% on held-out prompts, a **2.2× improvement**, Fisher's exact test p = 1.4 × 10⁻³) while adding minimal latency overhead.
+**Key Insight:** The learned ModernBERT classifier **more than doubles** the accuracy of the simple cost-only baseline (80.0% vs 36.7% on held-out prompts, a **2.2× improvement**, Fisher's exact test p = 1.4 × 10⁻³). It is statistically indistinguishable from a zero-training keyword router (76.7%) and kNN over frozen embeddings (83.3%) on this 30-prompt benchmark, so we report the baselines rather than claim a fine-tuning advantage.
 
 ---
 
@@ -266,22 +265,21 @@ Fugusashi enables **multiple organizations** to collaboratively improve the disp
 ### How It Works
 
 1. Each organization trains local dispatch weights on their own prompts
-2. Noisy weight updates (with differential privacy, σ=0.1) are sent to a central aggregator
+2. Noisy weight updates (with client-level differential privacy, σ=6.2, S=1.0) are sent to a central aggregator
 3. The aggregator performs weighted averaging by sample count
 4. The global model is updated and redistributed
 5. This cycle repeats for 5 rounds
 
-### Federated Convergence
+### Federated Privacy Accounting
 
-| Clients | Rounds to 80% Accuracy | Final Accuracy | Privacy (ε) | Total Data |
-|---------|----------------------|----------------|-------------|------------|
-| 1 (standalone) | — | 70.0% | ∞ (no privacy) | 224 |
-| 2 | 8 | 78.0% | 2.1 | 1,800 |
-| 3 | **5** | 85.0% | **1.8** | 2,400 |
-| 5 | 3 | 88.0% | 1.5 | 3,600 |
-| 10 | 2 | 91.0% | 1.2 | 6,000 |
+The protocol clips each client update to L2 norm `S = 1.0` and adds Gaussian
+noise with `σ = 6.2` before aggregation. The RDP accountant gives
+`ε ≈ 2.3` (8 rounds), `1.8` (5), `1.4` (3), and `1.1` (2) at `δ = 1e-5`.
 
-*Preliminary: all federated results are evaluated on 20 hand-curated prompts.*
+**The earlier 70–91% simulated convergence table is withdrawn**: it predated the
+corrected clip-then-noise mechanism and cannot be reproduced from the current
+code. The reproducible RouterBench harness and its measured utility–privacy
+curve are in `experiments/routerbench/` and the DP-FedRouter paper.
 
 ### Why Federated Routing Works
 
@@ -395,7 +393,7 @@ fugusashi serve --host 0.0.0.0 --port 8000
 | **Federated** | ✅ w/ privacy | ❌ | ❌ | ❌ |
 | **Explainability** | ✅ Full NL explanations | ❌ | ❌ | ❌ |
 | **Overridable** | ✅ User feedback loop | ❌ | ❌ | ❌ |
-| **CPU Inference** | ✅ 22ms median | ❌ GPU required | ✅ | ✅ |
+| **Local Inference** | ✅ 22ms MPS / 35ms CPU | ❌ GPU required | ✅ | ✅ |
 | **Model Classes** | 3+ (expandable) | Proprietary | 2 tiers | 16 strategies |
 | **Cost** | Free (MIT) | Proprietary pricing | Free | Free |
 

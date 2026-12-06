@@ -1,0 +1,5 @@
+{
+  "openai/gpt-oss-120b:free": ["gpt-oss-120b", "gpt-oss"],
+  "meta-llama/hermes-3-405b:free": ["hermes-3-405b", "hermes-3"],
+  "liquid/lfm-2.5-1.2b-instruct:free": ["lfm-2.5-1.2b", "lfm-2.5"]
+}

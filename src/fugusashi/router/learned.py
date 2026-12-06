@@ -35,6 +35,7 @@ class LearnedRouter(BaseRouter):
         self._model = None
         self._tokenizer = None
         self._model_names: list[str] = []
+        self._aliases: dict[str, list[str]] = {}
         self._loaded = False
 
     @property
@@ -62,6 +63,11 @@ class LearnedRouter(BaseRouter):
 
         with open(os.path.join(self.model_dir, "model_names.json")) as f:
             self._model_names = json.load(f)
+
+        aliases_path = os.path.join(self.model_dir, "model_aliases.json")
+        if os.path.exists(aliases_path):
+            with open(aliases_path) as f:
+                self._aliases = json.load(f)
 
         self._loaded = True
 
@@ -98,8 +104,9 @@ class LearnedRouter(BaseRouter):
             for i in range(len(self._model_names))
         }
 
+        mapping = self._resolve_available(scores, available_models)
         filtered_scores = {
-            m: s for m, s in scores.items() if m in available_models
+            mapping[m]: s for m, s in scores.items() if m in mapping
         }
 
         if not filtered_scores:
@@ -132,3 +139,46 @@ class LearnedRouter(BaseRouter):
     ) -> RouterResult:
         from .strategies import CostRouter
         return CostRouter().route(prompt, messages, available_models, threshold)
+
+    @staticmethod
+    def _short_name(name: str) -> str:
+        """Normalize a model identifier for alias matching.
+
+        ``openai/gpt-oss-120b:free`` -> ``gpt-oss-120b``
+        """
+        return name.split("/")[-1].split(":")[0].strip().lower()
+
+    def _resolve_available(
+        self,
+        scores: dict[str, float],
+        available_models: dict[str, dict],
+    ) -> dict[str, str]:
+        """Map trained class names to the keys the caller actually serves.
+
+        The classifier is trained on full OpenRouter IDs, while deployments
+        often use short names (``gpt-oss-120b``) or aliases. Resolution is
+        strict: exact ID, exact short name, or an alias declared in
+        ``model_aliases.json``. We deliberately avoid fuzzy substring
+        matching so that ``gpt-4o`` never silently maps to ``gpt-4o-mini``.
+        """
+        available = list(available_models)
+        available_short = {key: self._short_name(key) for key in available}
+        mapping: dict[str, str] = {}
+
+        for name in scores:
+            if name in available_models:
+                mapping[name] = name
+                continue
+            short = self._short_name(name)
+            exact = [key for key, value in available_short.items() if value == short]
+            if exact:
+                mapping[name] = exact[0]
+                continue
+            for alias in self._aliases.get(name, []):
+                alias = alias.lower()
+                matches = [key for key, value in available_short.items() if value == alias]
+                if len(matches) == 1:
+                    mapping[name] = matches[0]
+                    break
+
+        return mapping

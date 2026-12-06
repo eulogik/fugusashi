@@ -323,3 +323,44 @@ class TestEnsembleIntegration:
         )
         assert result.model is not None
         assert result.model == "llama3.2-local"  # cheapest
+
+
+class TestLearnedAliasMapping:
+    def test_full_ids_match_exactly(self):
+        router = LearnedRouter()
+        router._model_names = [
+            "openai/gpt-oss-120b:free",
+            "meta-llama/hermes-3-405b:free",
+        ]
+        scores = {name: 0.5 for name in router._model_names}
+        available = {name: {} for name in router._model_names}
+        mapping = router._resolve_available(scores, available)
+        assert mapping == {name: name for name in router._model_names}
+
+    def test_short_names_are_aliased(self):
+        router = LearnedRouter()
+        router._model_names = [
+            "openai/gpt-oss-120b:free",
+            "meta-llama/hermes-3-405b:free",
+            "liquid/lfm-2.5-1.2b-instruct:free",
+        ]
+        router._aliases = {
+            "liquid/lfm-2.5-1.2b-instruct:free": ["lfm-2.5-1.2b"],
+        }
+        available = {
+            "gpt-oss-120b": {},
+            "hermes-3-405b": {},
+            "lfm-2.5-1.2b": {},
+        }
+        scores = {name: 0.4 for name in router._model_names}
+        mapping = router._resolve_available(scores, available)
+        assert mapping["openai/gpt-oss-120b:free"] == "gpt-oss-120b"
+        assert mapping["meta-llama/hermes-3-405b:free"] == "hermes-3-405b"
+        assert mapping["liquid/lfm-2.5-1.2b-instruct:free"] == "lfm-2.5-1.2b"
+
+    def test_unrelated_models_do_not_match(self):
+        router = LearnedRouter()
+        router._model_names = ["openai/gpt-oss-120b:free"]
+        scores = {"openai/gpt-oss-120b:free": 0.9}
+        available = {"llama3.2-local": {}, "gpt-4o-mini": {}}
+        assert router._resolve_available(scores, available) == {}

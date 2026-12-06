@@ -1,15 +1,19 @@
 __pycache__/
 *.pyc
 *.egg-info/
-.venv/
+.venv
 *.egg
 dist/
 build/
 .env
-.fugusashi_data/
+.fugusashi_data
 .DS_Store
 
 # HuggingFace model weights (stored on HF, too large for GitHub)
 hf-models/**/model.safetensors
 hf-models/**/.git/
 hf-models/**/.gitattributes
+
+# RouterBench raw data and embedding cache (downloadable)
+experiments/routerbench/cache/
+*.pkl

@@ -1,0 +1,73 @@
+# Reference configuration for the released v1.3.0 router.
+#
+# The learned classifier in .fugusashi_data/router_model (and on HuggingFace as
+# eulogik/fugusashi-v1.3) was trained on the three free-tier OpenRouter model
+# IDs below. They were available when the benchmark was collected; OpenRouter's
+# free roster rotates, so these exact endpoints may no longer be served.
+#
+# Use this file to reproduce the paper's routing behavior:
+#     fugusashi serve --config config.openrouter.yaml
+#
+# For production, replace the model list with your current providers and
+# retrain the classifier (see docs/training.md).
+
+host: "0.0.0.0"
+port: 6060
+
+default_model: "openai/gpt-oss-120b:free"
+
+models:
+  - name: "openai/gpt-oss-120b:free"
+    provider: "openrouter"
+    model: "openai/gpt-oss-120b:free"
+    cost_per_input_token: 0.0
+    cost_per_output_token: 0.0
+    capabilities: ["chat", "code", "reasoning"]
+    max_tokens: 8192
+
+  - name: "meta-llama/hermes-3-405b:free"
+    provider: "openrouter"
+    model: "meta-llama/hermes-3-405b:free"
+    cost_per_input_token: 0.0
+    cost_per_output_token: 0.0
+    capabilities: ["chat", "explanation"]
+    max_tokens: 8192
+
+  - name: "liquid/lfm-2.5-1.2b-instruct:free"
+    provider: "openrouter"
+    model: "liquid/lfm-2.5-1.2b-instruct:free"
+    cost_per_input_token: 0.0
+    cost_per_output_token: 0.0
+    capabilities: ["chat", "creative", "factual"]
+    max_tokens: 8192
+
+tier1:
+  enabled: true
+  overhead_ms_max: 20
+  learned_router_enabled: true
+  learned_router_confidence_threshold: 0.3
+  learned_router_model_dir: ".fugusashi_data/router_model"
+  training_data_dir: ".fugusashi_data"
+  router:
+    name: "ensemble"
+    confidence_threshold: 0.4
+    fallback_model: "openai/gpt-oss-120b:free"
+    embedding_model: "all-MiniLM-L6-v2"
+    similarity_top_k: 5
+    prefer_local: true
+
+tier2:
+  enabled: true
+  planner_model: null
+  synthesizer_model: null
+  max_subtasks: 5
+  auto_escalate: true
+  escalation_threshold: 0.3
+  grpo_learning_rate: 0.1
+  grpo_enabled: true
+
+observability:
+  log_routing_decisions: true
+  log_model_calls: true
+  expose_transparency_endpoint: true
+  log_level: "INFO"

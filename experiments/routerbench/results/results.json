@@ -1,0 +1,274 @@
+{
+  "config": {
+    "clients": 10,
+    "rounds": 10,
+    "local_epochs": 3,
+    "sigmas": "0.5,1,2,4,8",
+    "n_train": 24637,
+    "n_test": 10552,
+    "n_total": 35189,
+    "model_pool": [
+      "WizardLM/WizardLM-13B-V1.2",
+      "claude-instant-v1",
+      "claude-v1",
+      "claude-v2",
+      "gpt-3.5-turbo-1106",
+      "gpt-4-1106-preview",
+      "meta/code-llama-instruct-34b-chat",
+      "meta/llama-2-70b-chat",
+      "mistralai/mistral-7b-chat",
+      "mistralai/mixtral-8x7b-chat",
+      "zero-one-ai/Yi-34B-Chat"
+    ],
+    "delta": 1e-05,
+    "sensitivity": 1.0
+  },
+  "results": {
+    "random": {
+      "n": 10552,
+      "accuracy": 0.09012509476876422,
+      "quality": 0.535396158695221,
+      "cost": 0.0008192536188289523,
+      "quality_ratio": 0.5657420615758308,
+      "cost_ratio": 18.130796636932107,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "majority": {
+      "n": 10552,
+      "accuracy": 0.28942380591357086,
+      "quality": 0.32010993361473083,
+      "cost": 4.619425817509182e-05,
+      "quality_ratio": 0.3382535545556515,
+      "cost_ratio": 1.022319195811076,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "cost_only": {
+      "n": 10552,
+      "accuracy": 0.2910348749052312,
+      "quality": 0.32093915343284607,
+      "cost": 4.5185748604126275e-05,
+      "quality_ratio": 0.3391297740088193,
+      "cost_ratio": 1.0,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "best_single": {
+      "n": 10552,
+      "accuracy": 0.020659590598938588,
+      "quality": 0.8099175691604614,
+      "cost": 0.003294621827080846,
+      "quality_ratio": 0.8558231654107962,
+      "cost_ratio": 72.91285258865861,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "knn_k10": {
+      "n": 10552,
+      "accuracy": 0.31766489764973466,
+      "quality": 0.49206310510635376,
+      "cost": 9.044475882546976e-05,
+      "quality_ratio": 0.5199529189501415,
+      "cost_ratio": 2.001621343443019,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "centralized_linear": {
+      "n": 10552,
+      "accuracy": 0.33642911296436695,
+      "quality": 0.49324771761894226,
+      "cost": 9.024621249409392e-05,
+      "quality_ratio": 0.5212046745224519,
+      "cost_ratio": 1.9972273400789207,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "local_only_linear": {
+      "n": 10552,
+      "accuracy": 0.08330174374526156,
+      "quality": 0.5787338614463806,
+      "cost": 0.0006579082692041993,
+      "quality_ratio": 0.61153611687528,
+      "cost_ratio": 14.56008342294279,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "local_only_linear_mean": {
+      "accuracy": 0.26402577710386654,
+      "quality": 0.428052031993866,
+      "cost": 8.230817402363755e-05,
+      "quality_ratio": 0.4523137402257474,
+      "cost_ratio": 1.8215516300225978,
+      "n": 10552
+    },
+    "centralized_centroid": {
+      "n": 10552,
+      "accuracy": 0.1898218347232752,
+      "quality": 0.6717636585235596,
+      "cost": 0.00048471044283360243,
+      "quality_ratio": 0.7098387817929508,
+      "cost_ratio": 10.727064568082415,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "local_only_centroid": {
+      "n": 10552,
+      "accuracy": 0.023028809704321456,
+      "quality": 0.5333633422851562,
+      "cost": 0.0007173082558438182,
+      "quality_ratio": 0.5635940264658332,
+      "cost_ratio": 15.874656899638374,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "local_only_centroid_mean": {
+      "accuracy": 0.14985784685367703,
+      "quality": 0.5915044486522675,
+      "cost": 0.0005377057954319753,
+      "quality_ratio": 0.6250305325823325,
+      "cost_ratio": 11.89989791123817,
+      "n": 10552
+    },
+    "federated_centroid": {
+      "n": 10552,
+      "accuracy": 0.17181576952236544,
+      "quality": 0.5494503378868103,
+      "cost": 0.0002752238651737571,
+      "quality_ratio": 0.5805928224198811,
+      "cost_ratio": 6.090944018323161,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "dp_centroid_sigma0.5": {
+      "n": 10552,
+      "accuracy": 0.14698635329795298,
+      "quality": 0.5184467434883118,
+      "cost": 0.0004852346028201282,
+      "quality_ratio": 0.54783196463933,
+      "cost_ratio": 10.738664685436184,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 11.597052021971724,
+      "mechanism": "centroid (one round)"
+    },
+    "dp_centroid_sigma1": {
+      "n": 10552,
+      "accuracy": 0.10775208491281274,
+      "quality": 0.6370119452476501,
+      "cost": 0.0016222621779888868,
+      "quality_ratio": 0.6731173642170039,
+      "cost_ratio": 35.90207594437741,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 5.298547695611541,
+      "mechanism": "centroid (one round)"
+    },
+    "dp_centroid_sigma2": {
+      "n": 10552,
+      "accuracy": 0.11628127369219106,
+      "quality": 0.6131870746612549,
+      "cost": 0.0005938814138062298,
+      "quality_ratio": 0.6479421156026456,
+      "cost_ratio": 13.143113307898096,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 2.5242687339665384,
+      "mechanism": "centroid (one round)"
+    },
+    "dp_centroid_sigma4": {
+      "n": 10552,
+      "accuracy": 0.09514783927217589,
+      "quality": 0.6509239673614502,
+      "cost": 0.002091490663588047,
+      "quality_ratio": 0.687817910613397,
+      "cost_ratio": 46.28651130496168,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 1.2308828090420434,
+      "mechanism": "centroid (one round)"
+    },
+    "dp_centroid_sigma8": {
+      "n": 10552,
+      "accuracy": 0.07932145564821835,
+      "quality": 0.49434229731559753,
+      "cost": 0.0015405325684696436,
+      "quality_ratio": 0.5223612942779129,
+      "cost_ratio": 34.093328451107375,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 0.6076283193463998,
+      "mechanism": "centroid (one round)"
+    },
+    "fedavg_linear": {
+      "n": 10552,
+      "accuracy": 0.31302122820318423,
+      "quality": 0.4048948287963867,
+      "cost": 5.178449646336958e-05,
+      "quality_ratio": 0.4278440019497017,
+      "cost_ratio": 1.1460360415195316,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05
+    },
+    "dp_fedavg_sigma0.5": {
+      "n": 10552,
+      "accuracy": 0.3112206216830933,
+      "quality": 0.4147223234176636,
+      "cost": 5.348188278730959e-05,
+      "quality_ratio": 0.43822851251607564,
+      "cost_ratio": 1.1836006802911687,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 50.3512892743306,
+      "mechanism": "weights (10 rounds)"
+    },
+    "dp_fedavg_sigma1": {
+      "n": 10552,
+      "accuracy": 0.29766868840030325,
+      "quality": 0.4192664921283722,
+      "cost": 5.818546924274415e-05,
+      "quality_ratio": 0.4430302417268527,
+      "cost_ratio": 1.2876951481430312,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 20.174423073339852,
+      "mechanism": "weights (10 rounds)"
+    },
+    "dp_fedavg_sigma2": {
+      "n": 10552,
+      "accuracy": 0.24270280515542078,
+      "quality": 0.4724886417388916,
+      "cost": 0.00013052596477791667,
+      "quality_ratio": 0.4992689878462341,
+      "cost_ratio": 2.8886533654993443,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 8.837135647485043,
+      "mechanism": "weights (10 rounds)"
+    },
+    "dp_fedavg_sigma4": {
+      "n": 10552,
+      "accuracy": 0.231330553449583,
+      "quality": 0.5175701379776001,
+      "cost": 0.00015017054101917893,
+      "quality_ratio": 0.54690567370361,
+      "cost_ratio": 3.323404959710364,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 4.10607709328861,
+      "mechanism": "weights (10 rounds)"
+    },
+    "dp_fedavg_sigma8": {
+      "n": 10552,
+      "accuracy": 0.2221379833206975,
+      "quality": 0.5592399835586548,
+      "cost": 0.00020099237735848874,
+      "quality_ratio": 0.5909373387832101,
+      "cost_ratio": 4.448136493640708,
+      "oracle_quality": 0.9463608860969543,
+      "cheapest_cost": 4.5185748604126275e-05,
+      "epsilon": 1.9749123625178582,
+      "mechanism": "weights (10 rounds)"
+    }
+  }
+}

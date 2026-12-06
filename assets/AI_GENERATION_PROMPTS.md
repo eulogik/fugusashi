@@ -11,7 +11,7 @@
 Professional tech announcement graphic for "Fugusashi v1.3.0" — open source LLM router.
 Clean dark theme (background #0d1117), accent cyan (#00d4ff) and magenta (#ff006e).
 Center: "Fugusashi" in modern geometric sans-serif (Inter/IBM Plex Sans), subtitle "Like Sakana Fugu. But Free."
-Below: 3 key metrics in pill cards with icons: "80.0% Accuracy" (target icon), "22ms CPU" (cpu icon), "$0 Cost" (dollar-slash icon).
+Below: 3 key metrics in pill cards with icons: "80.0% Accuracy" (target icon), "22ms MPS / 35ms CPU" (cpu icon), "$0 Cost" (dollar-slash icon).
 Bottom row: tech tags "ModernBERT • Federated • CMA-ES • MIT" in rounded rectangles.
 Style: GitHub/technical blog aesthetic, high contrast, crisp, publication-ready. 1200x675.
 ```
@@ -28,7 +28,7 @@ Clean horizontal bar chart for technical blog post.
 Title: "Routing Accuracy: Fugusashi vs Baselines"
 Dark background (#0d1117), white gridlines, cyan/magenta accent bars.
 Bars descending:
-• Federated (3 clients, preliminary): 85% — BOLD CYAN with asterisk footnote "*20 hand-curated prompts"
+• ModernBERT held-out: 80% — BOLD MAGENTA
 • ModernBERT held-out (n=30): 80% — BOLD MAGENTA
 • ModernBERT test (n=45): 80% — magenta
 • Cost-only (cheapest): 36.7% — muted gray
@@ -77,7 +77,7 @@ Vertical 9:16 format for TikTok/Reels.
 
 **Frame 2**:
 ```
-Same three laptops, each emitting encrypted arrow (🔒 lock on arrow) toward central server icon "FedAvg + DP Noise (σ=0.1)".
+Same three laptops, each emitting encrypted arrow (🔒 lock on arrow) toward central server icon "FedAvg + DP Noise (σ=6.2)".
 Arrows labeled "DP-noised gradients". Server has shield icon.
 Text: "Clients submit differentially-private gradients. Prompts never leave device."
 ```
@@ -91,8 +91,8 @@ Text: "FedAvg aggregates → global model improves for everyone."
 
 **Frame 4**:
 ```
-All three clients show "Accuracy: 85%" with shield "Privacy Preserved" and small footnote "*preliminary: 20 hand-curated prompts".
-Confetti/subtle celebration particles. Text: "85% routing accuracy (preliminary). 3 clients. Zero data shared."
+All three clients show "Accuracy: 80%" with shield "Privacy Preserved" and small footnote "*preliminary: 20 hand-curated prompts".
+Confetti/subtle celebration particles. Text: "80% held-out routing accuracy. 3 clients. Zero data shared."
 Bottom: "Fugusashi — Federated Learning for LLM Routing"
 ```
 
@@ -115,7 +115,7 @@ LEFT PANEL (Cyan theme): "Offline Evolution (CMA-ES)"
 RIGHT PANEL (Magenta theme): "Online Inference (ModernBERT)"
 • Single ModernBERT-base (149M) forward pass
 • Input: prompt → Output: model class probabilities
-• Latency: 22ms CPU
+• Latency: 22ms MPS / 35ms CPU
 • Label: "Serves production traffic. Fast. Distilled from evolution."
 
 CENTER BRIDGE: "Knowledge Distillation" — arrow from Left weights → Right model training.

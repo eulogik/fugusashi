@@ -1,3 +1,9 @@
+> **STATUS: DRAFT / OUTDATED (2026-12-07).** This launch kit predates the v1.3.1
+> integrity pass. The withdrawn federated accuracy figures, the "22 ms CPU"
+> claim, and the old DP parameter (σ=0.1) must not be used. The current,
+> verified numbers are in `paper/main.tex` and `README.md`. Rewrite this kit
+> around the privacy/self-hosting positioning before publishing.
+
 # Fugusashi v1.3.0 Launch Kit
 **Mission**: Make "Fugusashi" the default answer to "Is there a free alternative to Sakana AI's Fugu?" — dominate SEO/AEO for "open source LLM router", "model routing", "federated learning LLM", "AI model orchestrator".
 
@@ -12,8 +18,8 @@
 **Key Proof Points** (memorize these):
 - **80.0% held-out accuracy** vs 36.7% cost-only baseline (2.2× lift)
 - **80% test accuracy** on 224 examples, 3 model classes (gpt-oss-120b, hermes-3-405b, lfm-2.5-1.2b)
-- **~22ms median CPU latency** — one ModernBERT-base forward pass (149M params)
-- **85% federated accuracy** (preliminary: 20 hand-curated prompts, DP noise, 3+ clients)
+- **~22ms median MPS latency** (35ms CPU) — one ModernBERT-base forward pass (149M params)
+- **Federated protocol with client-level DP** (analytic ε; simulated accuracy withdrawn pending re-run)
 - **Free models only** — runs on OpenRouter free tier
 - **MIT License** — commercial friendly
 
@@ -41,7 +47,7 @@
 ## 2. STORY ANGLES (Per Platform)
 
 ### HN / Reddit ML / Technical: **"The 149M Parameter Giant Killer"**
-> "Sakana AI's Fugu routes LLMs with evolutionary search. We asked: *what if a single ModernBERT forward pass could do it better?* 80.0% accuracy. 22ms CPU. Zero API costs. MIT licensed."
+> "Sakana AI's Fugu routes LLMs with evolutionary search. We asked: *what if a single ModernBERT forward pass could do it better?* 80.0% accuracy. 22ms MPS / 35ms CPU. Zero API costs. MIT licensed."
 - Hook: Specific numbers, David vs Goliath, reproducible
 - Proof: Paper Eq 1-3, Fig 2 benchmark chart, HF model card
 
@@ -76,7 +82,7 @@
 ### LAUNCH WEEK (Day 0-6)
 | Day | Platform | Content | Time (PT) | Assets |
 |-----|----------|---------|-----------|--------|
-| **0** | **HN** | "Show HN: Fugusashi — Free Sakana Fugu Alternative (80% routing accuracy, 22ms)" | 8:00 AM | Repo link, paper PDF, HF model |
+| **0** | **HN** | "Show HN: Fugusashi — Free Sakana Fugu Alternative (80% routing accuracy, 22ms MPS)" | 8:00 AM | Repo link, paper PDF, HF model |
 | **0** | **Twitter/X** | 12-tweet thread (see template below) | 8:15 AM | Arch diagram, benchmark chart, demo GIF |
 | **0** | **Reddit r/ML** | "ModernBERT-based LLM router: 80.0% held-out accuracy, one forward pass" | 10:00 AM | Paper link, Fig 2 |
 | **0** | **TikTok/Reels/Shorts** | 60-sec demo: "Free Fugu in 22ms" | 12:00 PM | Vertical demo video |
@@ -92,7 +98,7 @@
 | **4** | **Dev.to** | Part 1: "From Prompt to Model: Inside a Learned Router" | 8:00 AM | Code snippets + diagrams |
 | **4** | **Twitter/X** | Tweet 5/7: "The paper: formal problem formulation (Eq 1-3)" | 12:00 PM | Eq screenshot |
 | **5** | **Reddit r/MachineLearning** | Comment on related posts with "We solved this in Fugusashi..." | Ongoing | Link to paper |
-| **5** | **TikTok/Reels** | "22ms vs 3000ms — why your router is slow" | 12:00 PM | Split-screen demo |
+| **5** | **TikTok/Reels** | "35ms vs 3000ms — why your router is slow" | 12:00 PM | Split-screen demo |
 | **6** | **Twitter/X** | Tweet 6/7: "Production hardening: Tier 1→2 escalation, fallback, tracing" | 12:00 PM | Tier diagram |
 | **6** | **LinkedIn** | Share YouTube tutorial + "Hiring? We're building the routing layer for AI" | 4:00 PM | Video thumbnail |
 
@@ -125,7 +131,7 @@
 
 ### 4.1 HACKER NEWS — "Show HN" (Day 0, 8am PT)
 
-**Title**: Show HN: Fugusashi — Free Sakana Fugu Alternative (80% routing accuracy, 22ms CPU)
+**Title**: Show HN: Fugusashi — Free Sakana Fugu Alternative (80% routing accuracy, 22ms MPS)
 
 **Body**:
 ```
@@ -134,8 +140,8 @@ We built an open-source alternative to Sakana AI's Fugu — an intelligent LLM r
 **What it does:**
 - One ModernBERT-base (149M) forward pass → routes to best free model (gpt-oss-120b, hermes-3-405b, lfm-2.5-1.2b)
 - 80.0% held-out accuracy (24/30) vs 36.7% cost-only baseline (2.2× lift)
-- 80% test accuracy on 224 examples, 85% with federated learning (preliminary: 20 hand-curated prompts, 3+ clients, DP noise)
-- ~22ms median CPU latency, zero GPU needed for routing
+- 80% held-out accuracy on 30 prompts (24/30); keyword 76.7% and kNN 83.3% baselines; federated accuracy withdrawn pending re-run
+- ~22ms median MPS latency (35ms CPU), zero GPU needed for routing
 - Tier 1: 4 strategies (cost, similarity, learned, CMA-ES) + confidence escalation
 - Tier 2: Multi-agent orchestration (planner → specialists → synthesizer)
 - Federated learning: clients train locally, submit DP-noised gradients
@@ -169,7 +175,7 @@ Sakana AI raised $30M for Fugu — an LLM router that picks the right model for 
 
 We built the free version in 3 months.
 
-80.0% routing accuracy. 22ms CPU. Zero API costs. MIT licensed.
+80.0% routing accuracy. 22ms MPS / 35ms CPU. Zero API costs. MIT licensed.
 
 Meet Fugusashi 🍣🔪
 
@@ -210,7 +216,7 @@ Results on held-out benchmark (30 held-out prompts + 45 test split, same 3 model
 Random:                33.3%
 Cost-only (cheapest):  36.7%  ← what most people do
 ModernBERT (1 pass):   80.0%  ← 24/30 held-out, 36/45 test
-Federated (3 clients): 85.0%  ← preliminary, 20 hand-curated prompts
+Federated: withdrawn pending reproducible DP re-run
 
 2.2× lift over cost-only (Fisher's exact test p = 1.4 × 10-3). One pass.
 ```
@@ -237,7 +243,7 @@ The federated loop is where it gets wild.
 
 Each client (your server, your laptop, your colleague) runs CMA-ES locally on their workload. They submit DP-noised gradients. Server runs FedAvg. Global router improves for everyone — without ever seeing your prompts.
 
-85% accuracy with 3 clients (preliminary: 20 hand-curated prompts). Privacy preserved.
+Client-level DP protocol with analytic ε; simulated accuracy withdrawn pending re-run.
 ```
 **Asset**: Federated loop animation (GIF) or static diagram
 
@@ -295,7 +301,7 @@ https://github.com/eulogik/fugusashi/blob/main/paper/main.pdf
 
 **Tweet 11/12**
 ```
-Why "Fugusashi"? 
+Why "Fugusashi"?
 
 Fugu (河豚) = pufferfish. Deadly if prepared wrong. Sakana = fish.
 Fugu-sashi (河豚刺し) = pufferfish sashimi. A delicacy — served free.
@@ -330,7 +336,7 @@ github.com/eulogik/fugusashi
 
 **Body**:
 ```
-We present Fugusashi v1.3.0 — an open-source learned router for LLM model selection that achieves 80.0% held-out accuracy using a single ModernBERT-base (149M) forward pass (~22ms CPU).
+We present Fugusashi v1.3.0 — an open-source learned router for LLM model selection that achieves 80.0% held-out accuracy using a single ModernBERT-base (149M) forward pass (~22ms MPS / 35ms CPU).
 
 **Key contributions:**
 1. **Learned routing as classification**: Frame model selection as (prompt → model_class) classification. Fine-tune ModernBERT on 224 examples across 3 free model classes (gpt-oss-120b, hermes-3-405b, lfm-2.5-1.2b). 80.0% test accuracy (36/45), 80.0% held-out accuracy (24/30) vs 36.7% cost-only baseline.
@@ -339,7 +345,7 @@ We present Fugusashi v1.3.0 — an open-source learned router for LLM model sele
 
 3. **Two-tier architecture**: Tier 1 (learned router + 3 baselines + confidence escalation) → Tier 2 (multi-agent orchestration with planner/specialist/synthesizer agents).
 
-4. **Federated learning with DP**: Clients run local CMA-ES, submit Gaussian-noised gradients (σ=0.1). Server runs FedAvg with sample-weighted aggregation. 85% accuracy with 3 clients (preliminary: 20 hand-curated prompts), privacy preserved.
+4. **Federated learning with DP**: Clients run local CMA-ES, clip updates to S=1.0, and add Gaussian noise with σ=6.2 before aggregation. The analytic (ε, δ) accounting is reported in the paper; the old 85% simulated accuracy is withdrawn pending a reproducible re-run.
 
 5. **Full transparency**: Every routing decision includes human-readable explanation, confidence, latency, and alternative scores.
 
@@ -380,7 +386,7 @@ fugusashi serve
 ```
 
 **What you get:**
-- ModernBERT classifier (149M) runs on CPU in ~22ms median
+- ModernBERT classifier (149M) runs in ~22ms median on MPS (35ms CPU)
 - Routes to: gpt-oss-120b (reasoning/code), hermes-3-405b (creative), lfm-2.5-1.2b (fast/factual)
 - 83% accuracy on benchmark — beats always-using-cheapest (37%) and random (33%)
 - Tier 2 orchestration for complex prompts (planner → specialists → synthesizer)
@@ -412,7 +418,7 @@ Today, we're releasing Fugusashi v1.3.0 — the open answer.
 
 **The Results:**
 🎯 80.0% held-out routing accuracy (vs 36.7% for "always use cheapest")
-⚡ 22ms CPU latency — one ModernBERT-base forward pass
+⚡ 22ms MPS latency (35ms CPU) — one ModernBERT-base forward pass
 🔒 Federated learning: your router improves from others' workloads without sharing data
 🧠 Two-tier: fast learned router → multi-agent orchestration for complex tasks
 📝 Every decision explained in human language
@@ -447,9 +453,9 @@ We're hiring engineers who want to build the routing layer for the AI economy. D
 
 [3-8s] DEMO: Terminal recording. `pip install fugusashi`. `fugusashi serve`. Curl request: "Write a Python async retry decorator". Response streams. Overlay: "Routed to gpt-oss-120b (87% confidence)"
 
-[8-15s] EXPLAIN: "One ModernBERT forward pass. 149M params. 22ms. Decides which FREE model handles your prompt best."
+[8-15s] EXPLAIN: "One ModernBERT forward pass. 149M params. 22ms on MPS. Decides which FREE model handles your prompt best."
 
-[15-25s] PROOF: Benchmark chart animation. Bars rise: Random 33% → Cost-only 37% → ModernBERT 80% → Federated 85% (labeled "preliminary"). Text: "2.2x better than picking cheapest."
+[15-25s] PROOF: Benchmark chart animation. Bars rise: Random 33% → Cost-only 37% → Keyword 77% → ModernBERT 80%. Text: "2.2x better than picking cheapest."
 
 [25-35s] FEDERATED: Animation of 3 laptops → encrypted arrows → server → global model. "Your router learns from everyone. No one sees your data."
 
@@ -466,7 +472,7 @@ POV: You just replaced a $30M router with 149M parameters 🤯
 
 Fugusashi v1.3.0 — open source LLM routing that learns which FREE model to use for each prompt.
 
-80% accuracy. 22ms CPU. Zero API costs. MIT licensed.
+80% accuracy. 22ms MPS / 35ms CPU. Zero API costs. MIT licensed.
 
 GitHub: github.com/eulogik/fugusashi
 Live demo: huggingface.co/spaces/eulogik/fugusashi-router
@@ -503,7 +509,7 @@ Learn to build a production-grade LLM router from scratch — free alternative t
 In this tutorial, we'll:
 ✅ Install Fugusashi v1.3.0 (`pip install fugusashi`)
 ✅ Configure free OpenRouter models
-✅ Run the ModernBERT learned router (22ms CPU)
+✅ Run the ModernBERT learned router (22ms MPS / 35ms CPU)
 ✅ See Tier 2 multi-agent orchestration in action
 ✅ Set up federated learning across machines
 ✅ Read the routing explanations (human-readable!)
@@ -540,7 +546,7 @@ Paper: https://github.com/eulogik/fugusashi/blob/main/paper/main.pdf
 #### Part 2 (Day 11): "Federated Learning for LLMs: Privacy-Preserving Router Evolution"
 **Tags**: #federatedlearning #privacy #llm #distributedsystems
 **Cover**: Federated loop diagram
-**Content**: DP-SGD noise, FedAvg with sample weighting, client registration, aggregation rounds, 85% accuracy with 3 clients
+**Content**: DP-SGD noise, FedAvg with sample weighting, client registration, aggregation rounds, analytic ε accounting (simulated accuracy withdrawn)
 
 #### Part 3 (Day 18): "CMA-ES + ModernBERT: When Evolution Meets Gradient Descent"
 **Tags**: #evolutionaryalgorithms #cmaes #distillation #modernbert
@@ -551,14 +557,14 @@ Paper: https://github.com/eulogik/fugusashi/blob/main/paper/main.pdf
 
 ### 4.9 PRODUCT HUNT (Day 7)
 
-**Tagline**: "Free, open-source LLM router that learns which model to use — 80% accuracy, 22ms CPU"
+**Tagline**: "Free, open-source LLM router that learns which model to use — 80% accuracy, 22ms MPS"
 
 **Description**:
 ```
 Fugusashi is the open-source alternative to Sakana AI's Fugu — an intelligent router that automatically selects the best FREE LLM for each prompt.
 
 🎯 80.0% held-out routing accuracy (24/30, vs 36.7% cost-only baseline)
-⚡ 22ms CPU latency — one ModernBERT-base forward pass
+⚡ 22ms MPS latency (35ms CPU) — one ModernBERT-base forward pass
 🔒 Federated learning: improves from community workloads without sharing data
 🧠 Two-tier: fast learned router → multi-agent orchestration for complex tasks
 📝 Every decision explained in plain English
@@ -573,9 +579,9 @@ Paper: https://github.com/eulogik/fugusashi/blob/main/paper/main.pdf
 
 **Maker comment** (post immediately):
 ```
-Hi PH! 👋 
+Hi PH! 👋
 
-We built Fugusashi because model routing shouldn't require a $30M raise. 
+We built Fugusashi because model routing shouldn't require a $30M raise.
 
 The insight: CMA-ES evolution (what Fugu uses) is brilliant but slow — thousands of evaluations per decision. We asked: what if we distill that evolutionary wisdom into a single transformer forward pass?
 
@@ -617,11 +623,11 @@ done
 #### A. Twitter Thread Hero Image (1200×675)
 **Prompt for Midjourney/DALL-E 3**:
 ```
-Professional tech announcement graphic for "Fugusashi v1.3.0" — open source LLM router. 
-Clean dark theme (bg #0d1117), accent cyan (#00d4ff) and magenta (#ff006e). 
-Center: "Fugusashi" in modern geometric sans-serif, subtitle "Like Sakana Fugu. But Free." 
-Below: 3 key metrics in pill cards: "80.0% Accuracy" "22ms CPU" "$0 Cost" with icons (target, cpu, dollar-slash). 
-Bottom: "ModernBERT • Federated • CMA-ES • MIT" as tech tags. 
+Professional tech announcement graphic for "Fugusashi v1.3.0" — open source LLM router.
+Clean dark theme (bg #0d1117), accent cyan (#00d4ff) and magenta (#ff006e).
+Center: "Fugusashi" in modern geometric sans-serif, subtitle "Like Sakana Fugu. But Free."
+Below: 3 key metrics in pill cards: "80.0% Accuracy" "22ms MPS" "$0 Cost" with icons (target, cpu, dollar-slash).
+Bottom: "ModernBERT • Federated • CMA-ES • MIT" as tech tags.
 Style: GitHub/technical blog aesthetic, high contrast, crisp. 1200x675.
 ```
 
@@ -631,13 +637,13 @@ Style: GitHub/technical blog aesthetic, high contrast, crisp. 1200x675.
 Clean benchmark comparison bar chart for technical blog post.
 Title: "Routing Accuracy: Fugusashi vs Baselines"
 Horizontal bars, descending:
-- Federated (3 clients): 85% — bold, cyan
-- ModernBERT (1 pass): 80% — bold, magenta  
+- Keyword router: 76.7% — bold, amber
+- ModernBERT (1 pass): 80% — bold, magenta
 - CMA-ES (100 gen): 70% — muted blue
 - Cost-only (cheapest): 36.7% — muted gray
 - Random: 33.3% — muted gray
-X-axis: 0-100%. Dark background (#0d1117), white gridlines, cyan/magenta accent bars. 
-Annotation: "2.2× lift over cost-only" with arrow from 36.7% to 80.0%. 
+X-axis: 0-100%. Dark background (#0d1117), white gridlines, cyan/magenta accent bars.
+Annotation: "2.2× lift over cost-only" with arrow from 36.7% to 80.0%.
 Professional, publication-ready. 1200x800.
 ```
 
@@ -656,9 +662,9 @@ Minimal text, icon-heavy. Dark bg. 1080x1080.
 **Prompt** (generate 4 frames as sequence):
 ```
 Frame 1: Three laptop icons (Client A, B, C) each with "Local CMA-ES" badge, local data lock icons.
-Frame 2: Each laptop emits encrypted arrow (🔒) → central server "FedAvg + DP Noise (σ=0.1)"
+Frame 2: Each laptop emits encrypted arrow (🔒) → central server "FedAvg + DP Noise (σ=6.2, S=1.0)"
 Frame 3: Server broadcasts "Global Router v2" → arrows back to laptops
-Frame 4: All laptops show "Accuracy: 85%" with shield icon "Privacy Preserved"
+Frame 4: All laptops show "Keyword baseline: 76.7%" with shield icon "Privacy Preserved"
 Style: Clean motion graphics, dark theme, cyan/magenta accents. 1080x1920 each.
 ```
 
@@ -667,7 +673,7 @@ Style: Clean motion graphics, dark theme, cyan/magenta accents. 1080x1920 each.
 ```
 Split comparison graphic for "Sakana Fugu vs Fugusashi".
 Left column (Sakana Fugu): 🏢 "$30M raised" • ⏱ "CMA-ES: seconds per decision" • 🔒 Closed source • ☁️ Cloud only
-Right column (Fugusashi): 🆓 "$0 / MIT licensed" • ⚡ "ModernBERT: 22ms CPU" • 📖 Open source • 💻 Runs locally
+Right column (Fugusashi): 🆓 "$0 / MIT licensed" • ⚡ "ModernBERT: 22ms MPS / 35ms CPU" • 📖 Open source • 💻 Runs locally
 Center: "Same goal: Route each prompt to the right model" with arrow connecting both.
 Dark theme, professional. 1200x675.
 ```
@@ -727,7 +733,7 @@ High contrast, readable at 150px width. 1280x720.
 
 ### AEO (Answer Engine Optimization) — Target Snippets
 **Question**: "What is the best free LLM router?"
-**Answer**: Fugusashi v1.3.0 achieves 80.0% held-out routing accuracy using a ModernBERT-base classifier in 22ms CPU, routing to free OpenRouter models (gpt-oss-120b, hermes-3-405b, lfm-2.5-1.2b). MIT licensed.
+**Answer**: Fugusashi v1.3.0 achieves 80.0% held-out routing accuracy using a ModernBERT-base classifier in 22ms on MPS (35ms CPU), routing to free OpenRouter models (gpt-oss-120b, hermes-3-405b, lfm-2.5-1.2b). MIT licensed.
 
 **Question**: "How does Sakana Fugu routing work?"
 **Answer**: Sakana Fugu uses CMA-ES evolutionary search to optimize routing policies. Fugusashi distills this into a single ModernBERT forward pass (80% test accuracy) with federated learning for continuous improvement.
@@ -970,9 +976,9 @@ Sources: hn, reddit_ml, reddit_localllama, reddit_opensource, twitter, linkedin,
 
 ---
 
-**Document Version**: 1.0  
-**Created**: Launch Day -3  
-**Owner**: eulogik team  
+**Document Version**: 1.0
+**Created**: Launch Day -3
+**Owner**: eulogik team
 **Status**: Ready for execution
 
 > **"Like Sakana Fugu. But Free."** — Ship it. 🚢

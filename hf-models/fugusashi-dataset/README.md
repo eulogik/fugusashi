@@ -37,7 +37,11 @@ Community-curated prompt → model preference dataset for **Fugusashi** router t
 
 **Part of the [Fugusashi](https://github.com/eulogik/fugusashi) project — Like Sakana Fugu. But Free.**
 
-> Note: this dataset contains 20 hand-curated seed samples. It is a starting point for community contributions, not a benchmark — sample sizes this small cannot support published benchmark claims.
+> Note: this release contains the full training and evaluation data used for
+> Fugusashi v1.3.0/v1.3.1: 90 hand-curated seed pairs, 134 programmatic
+> variants, a 30-prompt held-out benchmark, the exact seed-42 split, and the
+> per-prompt routing log. The benchmark is small (30 prompts); it is released
+> for reproducibility, not as a large-scale leaderboard.
 
 ## Dataset Format
 
@@ -63,9 +67,13 @@ for sample in dataset["train"]:
 
 ## Data Sources
 
-| Source | Samples | Description |
+| File | Samples | Description |
 |---|---|---|
-| eulogik-seed | 20 | Initial seed data curated by eulogik |
+| `preferences.jsonl` | 90 | Hand-curated seed pairs authored by eulogik |
+| `expanded_preferences.jsonl` | 134 | Programmatic prompt variants generated from the seed set |
+| `benchmark.jsonl` | 30 | Held-out benchmark (6 categories x 5) |
+| `splits.json` | - | Exact seed-42 179/45 train/test split |
+| `routing_log.jsonl` | 30 | Per-prompt predictions of the released model |
 
 ## How to Contribute
 
@@ -78,7 +86,7 @@ We welcome community contributions! To add your own preference samples:
 ### Contribution Guidelines
 
 - Prompts should be diverse (code, creative, reasoning, analysis)
-- Models available: `gpt-oss-120b`, `nemotron-3-ultra`, `nemotron-3-super`, `hermes-3-405b`, `lfm-2.5-1.2b`
+- Training model classes: `openai/gpt-oss-120b:free`, `meta-llama/hermes-3-405b:free`, `liquid/lfm-2.5-1.2b-instruct:free` (the free OpenRouter roster rotates; these are the snapshot used for the release)
 - Set `score` based on how confident you are in the preference (0.5-1.0)
 - Include realistic prompts that users would actually send
 

@@ -1,0 +1,90 @@
+{"prompt": "Write a Python function to sort a list", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.95, "metadata": {}}
+{"prompt": "Implement merge sort in Java", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.95, "metadata": {}}
+{"prompt": "Write a REST API endpoint in FastAPI", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Debug this JavaScript error: 'undefined is not a function'", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.95, "metadata": {}}
+{"prompt": "Write a recursive Fibonacci function", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.95, "metadata": {}}
+{"prompt": "Create a React component for a todo list", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Write a Dockerfile for a Node.js app", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.85, "metadata": {}}
+{"prompt": "Write a SQL query to join three tables", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Write a regex for email validation", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Explain recursion with examples in Python", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.95, "metadata": {}}
+{"prompt": "Implement a binary search in Python", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.95, "metadata": {}}
+{"prompt": "Write unit tests for a login function", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Write a Python decorator for caching", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Implement a hash map from scratch", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.95, "metadata": {}}
+{"prompt": "Write a Python async function that fetches multiple URLs", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Create a CI/CD pipeline YAML for GitHub Actions", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.85, "metadata": {}}
+{"prompt": "Write a Go channel example with worker pool", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Implement a LRU cache in Python", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Write a Python context manager for timing code", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.9, "metadata": {}}
+{"prompt": "Create a SQL migration script for adding columns", "preferred_model": "openai/gpt-oss-120b:free", "source": "eulogik-seed", "category": "code", "score": 0.85, "metadata": {}}
+{"prompt": "Explain the theory of general relativity simply", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How does the event loop work in Node.js?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is blockchain technology?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "Explain the CAP theorem", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.85, "metadata": {}}
+{"prompt": "How does encryption work?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.85, "metadata": {}}
+{"prompt": "What is quantum computing?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.85, "metadata": {}}
+{"prompt": "Explain how neural networks learn", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.85, "metadata": {}}
+{"prompt": "How does TCP/IP work?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is the difference between TCP and UDP?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How does a compiler work?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.85, "metadata": {}}
+{"prompt": "What is CRISPR gene editing?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.85, "metadata": {}}
+{"prompt": "Explain the difference between AI and ML", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How does a search engine index the web?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "Explain the concept of sharding in databases", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.85, "metadata": {}}
+{"prompt": "How does OAuth2 authentication work?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is a microservice architecture?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How does a CDN work?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is the difference between REST and GraphQL?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "Explain how containerization differs from VMs", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How does garbage collection work in Python?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.85, "metadata": {}}
+{"prompt": "Explain how DNS resolves domain names", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How do load balancers distribute traffic?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is the OSI model?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "Explain how WebSockets maintain persistent connections", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How does a database index speed up queries?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is the difference between authorization and authentication?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "Explain how VPNs create secure tunnels", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How does Docker container networking work?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is a message queue and when to use it?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "Explain the difference between process and thread", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How does SSL/TLS establish trust?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is the role of a reverse proxy?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "Explain how HTTP cookies work", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.75, "metadata": {}}
+{"prompt": "How does RAID storage improve reliability?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is the difference between Git merge and rebase?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "Explain how CDNs cache and serve content", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "How do API gateways manage microservices?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is the difference between symmetric and asymmetric encryption?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "Explain how blue-green deployments work", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.75, "metadata": {}}
+{"prompt": "How does circuit breaker pattern prevent cascade failures?", "preferred_model": "meta-llama/hermes-3-405b:free", "source": "eulogik-seed", "category": "explanation", "score": 0.8, "metadata": {}}
+{"prompt": "What is the capital of France?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the capital of Japan?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the meaning of life?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "general", "score": 0.6, "metadata": {}}
+{"prompt": "What is the Pythagorean theorem?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is photosynthesis?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "Who invented the telephone?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the speed of light?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "When was the US Declaration of Independence signed?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the atomic number of carbon?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "How many planets are in the solar system?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the largest ocean on Earth?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "Who wrote Romeo and Juliet?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the boiling point of water?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What year did World War II end?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the tallest mountain in the world?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "Who painted the Mona Lisa?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the powerhouse of the cell?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the hardest natural substance?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "How many bones are in the human body?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "What is the chemical formula for gold?", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "factual", "score": 0.85, "metadata": {}}
+{"prompt": "Write a haiku about programming", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "creative", "score": 0.65, "metadata": {}}
+{"prompt": "Tell me a joke", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "creative", "score": 0.6, "metadata": {}}
+{"prompt": "Write a poem about autumn", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "creative", "score": 0.65, "metadata": {}}
+{"prompt": "Summarize the plot of The Great Gatsby", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "general", "score": 0.7, "metadata": {}}
+{"prompt": "Describe a sunset in the style of Shakespeare", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "creative", "score": 0.65, "metadata": {}}
+{"prompt": "Write a limerick about a programmer", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "creative", "score": 0.65, "metadata": {}}
+{"prompt": "Write a short story about a robot learning to paint", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "creative", "score": 0.65, "metadata": {}}
+{"prompt": "Create a metaphor for artificial intelligence", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "creative", "score": 0.65, "metadata": {}}
+{"prompt": "Write a dialogue between two AI assistants", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "creative", "score": 0.65, "metadata": {}}
+{"prompt": "Describe what happiness feels like", "preferred_model": "liquid/lfm-2.5-1.2b-instruct:free", "source": "eulogik-seed", "category": "creative", "score": 0.6, "metadata": {}}

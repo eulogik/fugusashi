@@ -1,0 +1,19 @@
+\begin{tabular}{lccccc}
+\toprule
+Method & Acc. & Quality & Q-ratio & Cost & Cost ratio \\
+\midrule
+Random & 9.0\% & 0.535 & 0.566 & 0.000819 & 18.13$\times$ \\
+Majority class & 28.9\% & 0.320 & 0.338 & 0.000046 & 1.02$\times$ \\
+Cost-only & 29.1\% & 0.321 & 0.339 & 0.000045 & 1.00$\times$ \\
+Best single model & 2.1\% & 0.810 & 0.856 & 0.003295 & 72.91$\times$ \\
+kNN ($k{=}10$) & 31.8\% & 0.492 & 0.520 & 0.000090 & 2.00$\times$ \\
+Centralized linear & 33.6\% & 0.493 & 0.521 & 0.000090 & 2.00$\times$ \\
+Local-only (vote) & 8.3\% & 0.579 & 0.612 & 0.000658 & 14.56$\times$ \\
+Local-only (mean) & 26.4\% & 0.428 & 0.452 & 0.000082 & 1.82$\times$ \\
+Centralized centroid & 19.0\% & 0.672 & 0.710 & 0.000485 & 10.73$\times$ \\
+Local-only centroid & 2.3\% & 0.533 & 0.564 & 0.000717 & 15.87$\times$ \\
+Local-only centroid (mean) & 15.0\% & 0.592 & 0.625 & 0.000538 & 11.90$\times$ \\
+Fed. centroid (no DP) & 17.2\% & 0.549 & 0.581 & 0.000275 & 6.09$\times$ \\
+FedAvg linear (no DP) & 31.3\% & 0.405 & 0.428 & 0.000052 & 1.15$\times$ \\
+\bottomrule
+\end{tabular}

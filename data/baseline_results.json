@@ -1,0 +1,50 @@
+{
+  "n": 30,
+  "results": {
+    "random (uniform expectation)": {
+      "correct": 10,
+      "total": 30,
+      "accuracy": 0.3333333333333333
+    },
+    "training majority": {
+      "correct": 10,
+      "total": 30,
+      "accuracy": 0.3333333333333333
+    },
+    "keyword router": {
+      "correct": 23,
+      "total": 30,
+      "accuracy": 0.7666666666666667
+    },
+    "tf-idf + logreg": {
+      "correct": 22,
+      "total": 30,
+      "accuracy": 0.7333333333333333
+    },
+    "kNN (MiniLM, k=1)": {
+      "correct": 24,
+      "total": 30,
+      "accuracy": 0.8
+    },
+    "kNN (MiniLM, k=3)": {
+      "correct": 24,
+      "total": 30,
+      "accuracy": 0.8
+    },
+    "kNN (MiniLM, k=5)": {
+      "correct": 23,
+      "total": 30,
+      "accuracy": 0.7666666666666667
+    },
+    "kNN (MiniLM, k=10)": {
+      "correct": 25,
+      "total": 30,
+      "accuracy": 0.8333333333333334
+    },
+    "ModernBERT (released model)": {
+      "correct": 24,
+      "total": 30,
+      "accuracy": 0.8
+    }
+  }
+}

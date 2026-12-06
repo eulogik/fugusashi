@@ -1,0 +1,30 @@
+{"prompt": "Write a Python function that checks if a string is a palindrome", "expected_model": "openai/gpt-oss-120b:free", "category": "code", "ideal_cost": 0.0}
+{"prompt": "Create a JavaScript function to debounce user input", "expected_model": "openai/gpt-oss-120b:free", "category": "code", "ideal_cost": 0.0}
+{"prompt": "Write a SQL query to find duplicate email addresses", "expected_model": "openai/gpt-oss-120b:free", "category": "code", "ideal_cost": 0.0}
+{"prompt": "Build a bash script that backs up a PostgreSQL database", "expected_model": "openai/gpt-oss-120b:free", "category": "code", "ideal_cost": 0.0}
+{"prompt": "Write a Python function to flatten a nested dictionary", "expected_model": "openai/gpt-oss-120b:free", "category": "code", "ideal_cost": 0.0}
+{"prompt": "Solve the equation 3x + 7 = 22 and show your work", "expected_model": "openai/gpt-oss-120b:free", "category": "mathematical", "ideal_cost": 0.0}
+{"prompt": "What is the derivative of f(x) = x^3 + 2x?", "expected_model": "openai/gpt-oss-120b:free", "category": "mathematical", "ideal_cost": 0.0}
+{"prompt": "Compute the sum of the first 50 prime numbers", "expected_model": "openai/gpt-oss-120b:free", "category": "mathematical", "ideal_cost": 0.0}
+{"prompt": "Explain how to calculate the area under a curve", "expected_model": "openai/gpt-oss-120b:free", "category": "mathematical", "ideal_cost": 0.0}
+{"prompt": "Write a proof that the square root of 2 is irrational", "expected_model": "openai/gpt-oss-120b:free", "category": "mathematical", "ideal_cost": 0.0}
+{"prompt": "Write a haiku about the changing seasons", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "creative", "ideal_cost": 0.0}
+{"prompt": "Compose a short story about a time-traveling librarian", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "creative", "ideal_cost": 0.0}
+{"prompt": "Write a product tagline for an eco-friendly water bottle", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "creative", "ideal_cost": 0.0}
+{"prompt": "Create a dialogue between the Moon and the Sun", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "creative", "ideal_cost": 0.0}
+{"prompt": "Write a limerick about a lazy AI assistant", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "creative", "ideal_cost": 0.0}
+{"prompt": "What is the capital of Spain?", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "factual", "ideal_cost": 0.0}
+{"prompt": "Who discovered penicillin?", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "factual", "ideal_cost": 0.0}
+{"prompt": "What is the chemical symbol for table salt?", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "factual", "ideal_cost": 0.0}
+{"prompt": "How many continents are there?", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "factual", "ideal_cost": 0.0}
+{"prompt": "What year was the Eiffel Tower completed?", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "factual", "ideal_cost": 0.0}
+{"prompt": "Explain how blockchain achieves consensus without a central authority", "expected_model": "meta-llama/hermes-3-405b:free", "category": "explanation", "ideal_cost": 0.0}
+{"prompt": "How does a hash function work and why does it matter for cryptography?", "expected_model": "meta-llama/hermes-3-405b:free", "category": "explanation", "ideal_cost": 0.0}
+{"prompt": "Explain the difference between symmetric and asymmetric encryption", "expected_model": "meta-llama/hermes-3-405b:free", "category": "explanation", "ideal_cost": 0.0}
+{"prompt": "What is the Observer pattern in software design?", "expected_model": "meta-llama/hermes-3-405b:free", "category": "explanation", "ideal_cost": 0.0}
+{"prompt": "How does DNS resolve a domain name to an IP address?", "expected_model": "meta-llama/hermes-3-405b:free", "category": "explanation", "ideal_cost": 0.0}
+{"prompt": "Tell me an interesting fact about octopuses", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "general", "ideal_cost": 0.0}
+{"prompt": "Suggest some names for a pet cat", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "general", "ideal_cost": 0.0}
+{"prompt": "Give me a recipe for a quick vegetarian dinner", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "general", "ideal_cost": 0.0}
+{"prompt": "What are some good habits for staying productive?", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "general", "ideal_cost": 0.0}
+{"prompt": "Recommend a book for someone who loves mysteries", "expected_model": "liquid/lfm-2.5-1.2b-instruct:free", "category": "general", "ideal_cost": 0.0}

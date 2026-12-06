@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\newcommand{\dpfed}{\textsc{DP-FedRouter}}
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\ie}{i.e.,\ }
+
+\title{\textbf{DP-FedRouter: An Open Benchmark for\\Differentially Private Federated LLM Routing}}
+\author{eulogik\\\url{https://github.com/eulogik/fugusashi}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+LLM routing selects a model per prompt to balance answer quality and inference cost.
+Routing data---prompts and their per-model outcomes---is often fragmented across
+organizations and privacy-sensitive, which motivates federated router training.
+A recent line of work introduces federated routing, but the privacy--utility
+tradeoff of differentially private (DP) federated routing has not been measured
+on a standard benchmark.
+We release \dpfed, an open, reproducible harness built on RouterBench
+(35{,}189 prompts, 11 models, 86 tasks) that trains linear and centroid routers
+across non-IID clients and applies client-level DP either to router weights or
+to class-mean sufficient statistics.
+With 10 clients, federated averaging reaches 31.3\% best-model accuracy versus
+33.6\% centralized (93\% retention) and 26.4\% for the average local-only
+router; a cost-only baseline reaches 29.1\%.
+Client-level DP at $\epsilon \approx 2$ reduces accuracy to 22.2\%, below
+cost-only; with 20 clients the same $\epsilon$ yields 25.7\%, on par with
+local-only.
+Weight-space DP consistently outperforms statistic-space DP at comparable
+privacy budgets.
+Our results quantify a sobering tradeoff: at practical $\epsilon$, client-level
+DP erases most of the benefit of federation on this benchmark, and more clients
+or lower-dimensional statistics are needed.
+We release the harness, splits, and per-run results so the curves can be
+reproduced and extended.
+\end{abstract}
+
+\section{Introduction}
+
+Routing a prompt to one of several LLMs is now a standard way to trade answer
+quality against inference cost~\cite{frugalgpt2023,routellm2024,routerbench2024}.
+Most routers are trained on a centralized table of prompt--model outcomes.
+In practice, those outcomes live with different organizations (or users), are
+privacy-sensitive, and cannot be pooled.
+Federated routing was recently formulated to address this setting:
+clients train local routers on their own evaluation data and a server aggregates
+them~\cite{federatedrouter2026}.
+
+Privacy, however, is not automatic.
+Federated learning hides raw data but weight updates can leak information, so
+client-level differential privacy (DP) is needed for a meaningful
+guarantee~\cite{mcmahan2018,abadi2016}.
+Where the DP noise is applied matters: a high-dimensional router head and a
+low-dimensional set of sufficient statistics have very different sensitivity to
+the same privacy budget.
+To our knowledge, no open benchmark measures this tradeoff for LLM routing.
+
+We build \dpfed, an open harness on RouterBench~\cite{routerbench2024}, and
+evaluate:
+(i) federated versus centralized versus local-only routing under a deliberately
+non-IID task partition;
+(ii) client-level DP on router weights (DP-FedAvg) versus on class-mean
+sufficient statistics;
+(iii) the effect of the number of clients at a fixed privacy budget.
+
+Our main findings are:
+\begin{itemize}[leftmargin=*]
+  \item Federation recovers most of centralized accuracy on RouterBench
+  (31.3\% vs.\ 33.6\%, 93\%) and beats the average local-only router
+  (26.4\%) under severe non-IID partitioning.
+  \item Client-level DP at $\epsilon \approx 2$ costs 9.1 accuracy points
+  relative to non-private FedAvg (22.2\% vs.\ 31.3\%) and falls below a trivial
+  cost-only baseline (29.1\%).
+  \item More clients help at the same $\epsilon$: 20 clients recover 25.7\% at
+  $\epsilon \approx 2$, closing most of the gap to local-only but not to
+  cost-only.
+  \item Weight-space DP is more robust than statistic-space DP at comparable
+  $\epsilon$, contrary to the intuition that low-dimensional statistics are
+  automatically easier to privatize.
+\end{itemize}
+
+We do not claim a new state of the art. We claim a reproducible measurement of
+a tradeoff that the field currently asserts without evidence, and we release
+the code and results so that better mechanisms can be compared on the same
+footing.
+
+\section{Related Work}
+
+\textbf{LLM routing.}
+FrugalGPT learns cascades under a budget~\cite{frugalgpt2023};
+RouteLLM trains preference-based routers between two tiers~\cite{routellm2024};
+GraphRouter, HybridLLM, and LLM Bandit learn from graphs, cost-quality
+signals, and bandit feedback~\cite{graphrouter2024,hybridllm2024,llmbandit2025}.
+RouterBench provides 405K precomputed outcomes for 11 models and a standard
+evaluation protocol~\cite{routerbench2024}.
+RouterArena~\cite{routerarena2026} and LLMRouterBench~\cite{llmrouterbench2026}
+recently re-evaluated the field and found that many routers fail to beat simple
+baselines, which makes reproducible, well-baselined comparisons essential.
+
+\textbf{Federated routing.}
+Askin et al.~\cite{federatedrouter2026} introduce a federated framework for
+learning routers from sparse, decentralized evaluations, with MLP and K-means
+routers.
+They do not study differential privacy.
+We use their problem setting but focus on the privacy mechanism and release an
+open harness.
+
+\textbf{Differential privacy for federated learning.}
+Client-level DP for federated averaging was established by
+McMahan et al.~\cite{mcmahan2018}, building on the moments accountant of
+Abadi et al.~\cite{abadi2016} and R\'enyi DP~\cite{mironov2017}.
+DP-FedAvg clips each client's update and adds Gaussian noise calibrated to the
+clipping norm.
+We apply the same accounting to two aggregation targets: router weights and
+class-mean statistics.
+
+\section{Method}
+
+\subsection{Problem setting}
+
+There are $N$ clients. Client $i$ holds a private dataset
+$\mathcal{D}_i = \{(p_j, s_j, c_j)\}_{j=1}^{n_i}$, where $p_j$ is a prompt,
+$s_j \in [0,1]^{M}$ is the vector of quality scores of $M$ models on that prompt,
+and $c_j \in \mathbb{R}_{\ge 0}^{M}$ is the vector of inference costs.
+A router maps a prompt to a model; the system's quality is the selected model's
+score and its cost is the selected model's cost.
+The server never sees $\mathcal{D}_i$.
+
+\subsection{Routers}
+
+We use frozen \texttt{all-MiniLM-L6-v2} embeddings~\cite{reimers2019} of the
+prompt, $x \in \mathbb{R}^{384}$.
+The \textbf{linear router} is a softmax classifier over the oracle model label
+(the model with the highest score, cheapest tie-break); it is trained with
+cross-entropy.
+The \textbf{centroid router} stores one mean embedding per model class and
+routes by cosine similarity.
+
+\subsection{Federated training}
+
+For the linear router, each round trains a local copy of the global model for
+$E$ local epochs and sends the weight delta.
+For the centroid router, each client sends one unit-norm mean per class it
+observes.
+
+\subsection{Client-level differential privacy}
+
+Each client's contribution is clipped to L2 norm $S=1$.
+For the linear router, the server uses uniform client weights and adds
+$\mathcal{N}(0, (\sigma S/N)^2)$ to each coordinate of the averaged update; the
+sensitivity of the average is $S/N$ under replace-one client adjacency.
+For the centroid router, the server averages the per-class means over the
+$N_c$ clients that observe class $c$ and adds
+$\mathcal{N}(0, (\sigma S/N_c)^2)$ per coordinate.
+Privacy is accounted with the R\'enyi-DP accountant for the Gaussian mechanism
+at $\delta = 10^{-5}$ and full participation:
+\[
+\epsilon(\delta) = \min_{\alpha > 1}
+\left[
+\frac{R\,\alpha}{2\sigma^2} + \frac{\log(1/\delta)}{\alpha-1}
+\right],
+\]
+where $R$ is the number of rounds (for the one-shot centroid release, $R=1$).
+
+\section{Experiments}
+
+\subsection{Benchmark and split}
+
+We use the 0-shot RouterBench release: 36{,}497 prompts across 86 evaluation
+tasks and 11 models.
+We drop the 1{,}308 prompts for which no model is correct, leaving 35{,}189.
+The label is RouterBench's oracle model.
+We split 70/30 stratified by task (seed 42), giving 24{,}637 train and 10{,}552
+test prompts.
+Tasks with fewer than four examples are train-only.
+
+\subsection{Clients and baselines}
+
+We partition the 86 tasks round-robin into 10 clients (seed 42), producing a
+deliberately non-IID and imbalanced partition; the largest client has 10{,}609
+prompts and the smallest 1{,}178.
+Baselines are random, majority class, cost-only, best single model on the
+training set, and kNN ($k=10$) over the frozen embeddings.
+We compare centralized linear and centroid routers, local-only routers (each
+client evaluated on the global test set), and FedAvg of weights or centroids.
+
+\subsection{Main results}
+
+Table~\ref{tab:main} reports accuracy, selected-model quality, the quality
+ratio to the oracle, cost, and the cost ratio to the cheapest model.
+Federated linear routing reaches 31.3\%, close to the centralized 33.6\% and
+above the average local-only router (26.4\%) and the cost-only baseline
+(29.1\%).
+The cost-quality tradeoff is more informative: FedAvg improves quality from
+0.321 (cost-only) to 0.405 at 1.15$\times$ the cheapest cost, while the
+centralized router reaches 0.493 at 2.0$\times$ cost.
+Local-only routers are cheaper but lower quality (0.428 at 1.82$\times$).
+These numbers are consistent with the recent finding that many routing methods
+cluster around similar performance on unified benchmarks~\cite{llmrouterbench2026}.
+
+\input{generated/dp_main_table_wrap}
+
+\subsection{Privacy--utility tradeoff}
+
+Table~\ref{tab:privacy} and Figure~\ref{fig:privacy} report the DP sweep.
+At 10 clients, DP-FedAvg at $\epsilon \approx 4.1$ reaches 23.1\% and at
+$\epsilon \approx 2.0$ reaches 22.2\%, versus 31.3\% without DP.
+Both points are below the cost-only baseline (29.1\%), so the privacy budget
+consumes the routing gain on this benchmark.
+The centroid mechanism is worse: at $\epsilon \approx 1.2$ it reaches 9.5\%,
+versus 17.2\% for the non-private federated centroid.
+The intuition that low-dimensional class means are easier to privatize fails
+here because per-class client coverage is sparse: many classes are observed by
+only one or two clients, so the effective $N_c$ is small and the noise is large.
+
+More clients help at the same $\epsilon$: with 20 clients and two local epochs,
+DP-FedAvg reaches 26.3\% at $\epsilon \approx 4.1$ and 25.7\% at
+$\epsilon \approx 2.0$, versus 30.5\% without DP.
+The 20-client DP result is on par with the 10-client local-only mean (26.4\%)
+but still below cost-only (29.1\%).
+The trend supports the standard DP-FL prescription---more clients reduce the
+noise per coordinate---but the absolute utility at $\epsilon \approx 2$ remains
+limited.
+
+\input{generated/dp_privacy_table_wrap}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_dp_fedrouter.pdf}
+\caption{DP utility--privacy frontier on RouterBench with 10 clients.
+Horizontal lines are non-private references.
+At practical $\epsilon$, weight-space DP (red) retains more accuracy than
+statistic-space DP (blue). The dashed references are centralized and
+federated non-private routers.}
+\label{fig:privacy}
+\end{figure}
+
+\subsection{Where the noise goes}
+
+The contrast between weight-space and statistic-space DP is the main mechanism
+finding.
+Weight-space DP adds noise to 4{,}235 parameters but each client's update is
+trained on thousands of samples, so the signal is distributed and the
+clip-and-average operation preserves its direction.
+Statistic-space DP adds noise to class means, but each mean is supported by a
+small and uneven number of clients; the effective sample size per released
+statistic is much lower than it looks.
+The practical implication is that DP federated routing should either (i)
+recruit many clients so that $N_c$ is large, (ii) use a shared, low-dimensional
+representation with dense client coverage, or (iii) move the DP boundary to an
+interactive prediction layer rather than releasing a full router.
+
+\section{Discussion and Limitations}
+
+\textbf{Benchmark snapshot.}
+RouterBench's model pool is a 2024 snapshot of paid and open models; it is not
+the free-tier pool of the Fugusashi v1.3 system.
+The mechanism comparison should transfer, but the absolute numbers should not
+be read as a statement about current model prices.
+
+\textbf{Embeddings and heads.}
+We use frozen MiniLM embeddings and linear/centroid heads, not fine-tuned
+ModernBERT. This isolates the aggregation mechanism from encoder quality; a
+fine-tuned encoder may change the absolute accuracy but not the DP noise
+analysis.
+
+\textbf{One seed.}
+The DP runs are stochastic. We report one seed per point and release the
+harness; the curves should be read as trends, not tight estimates.
+The non-private baselines are deterministic given the split.
+
+\textbf{Threat model.}
+We assume an honest-but-curious server and clients, full participation, and
+replace-one client adjacency. We do not analyze collusion, malicious clients,
+or secure aggregation. The accounting is for the released statistics, not for
+the entire training transcript (e.g., local epochs are not DP).
+
+\textbf{Ethics.}
+RouterBench prompts are public benchmark prompts; no new human data was
+collected. The privacy analysis is a step toward deployments that cannot pool
+prompts, not a claim that the released RouterBench data are sensitive.
+
+\section{Conclusion}
+
+We released an open benchmark for differentially private federated LLM routing
+on RouterBench and measured the privacy--utility tradeoff for two DP
+mechanisms.
+Federation recovers 93\% of centralized accuracy under non-IID clients, but
+client-level DP at $\epsilon \approx 2$ erases the gain and falls below a
+cost-only baseline at 10 clients.
+More clients improve the tradeoff, and weight-space DP outperforms
+statistic-space DP at comparable budgets.
+The honest conclusion is that DP federated routing is not yet free: at
+practical $\epsilon$, the privacy cost is larger than the federation benefit on
+this benchmark.
+Better mechanisms---dense client coverage, low-dimensional shared
+representations, or interactive prediction-level DP---are needed before
+privacy-preserving routing can be recommended on utility grounds alone.
+
+\section*{Reproducibility}
+
+Code: \url{https://github.com/eulogik/fugusashi/tree/main/experiments/routerbench}.
+Data: RouterBench (\url{https://huggingface.co/datasets/withmartian/routerbench}).
+The harness writes \texttt{results.json} and the tables in this paper are
+generated from it by \texttt{make\_tables.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{frugalgpt2023}
+Lingjiao Chen, Matei Zaharia, and James Zou.
+\newblock FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance.
+\newblock \emph{arXiv:2305.05176}, 2023.
+
+\bibitem{routellm2024}
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph E. Gonzalez, M. Waleed Kadous, and Ion Stoica.
+\newblock RouteLLM: Learning to Route LLMs with Preference Data.
+\newblock In \emph{ICLR}, 2025. \emph{arXiv:2406.18665}.
+
+\bibitem{routerbench2024}
+Qitian Jason Hu, Jacob Bieker, Xiuyu Li, Nan Jiang, Benjamin Keigwin, Gaurav Ranganath, Kurt Keutzer, and Shriyash Kaustubh Upadhyay.
+\newblock RouterBench: A Benchmark for Multi-LLM Routing Systems.
+\newblock In \emph{ICML}, 2024. \emph{arXiv:2403.12031}.
+
+\bibitem{routerarena2026}
+Yifan Lu, Rixin Liu, Jiayi Yuan, Xingqi Cui, Shenrun Zhang, Hongyi Liu, and Jiarong Xing.
+\newblock RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers.
+\newblock In \emph{ICLR}, 2026. \emph{arXiv:2510.00202}.
+
+\bibitem{llmrouterbench2026}
+Hao Li, Yiqun Zhang, Zhaoyan Guo, Chenxu Wang, Shengji Tang, Qiaosheng Zhang, Yang Chen, Biqing Qi, Peng Ye, Lei Bai, Zhen Wang, and Shuyue Hu.
+\newblock LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing.
+\newblock In \emph{Findings of ACL}, 2026. \emph{arXiv:2601.07206}.
+
+\bibitem{federatedrouter2026}
+Baris Askin, Shivam Patel, Anupam Nayak, Andrea Vigano, Jiin Woo, Gauri Joshi, and Carlee Joe-Wong.
+\newblock Federate the Router: Learning Language Model Routers with Sparse and Decentralized Evaluations.
+\newblock In \emph{NeurIPS}, 2026. \emph{arXiv:2601.22318}.
+
+\bibitem{graphrouter2024}
+Tao Feng, Yanzhen Shen, and Jiaxuan You.
+\newblock GraphRouter: A Graph-based Router for LLM Selections.
+\newblock In \emph{ICLR}, 2025. \emph{arXiv:2410.03834}.
+
+\bibitem{hybridllm2024}
+Dujian Ding, Ankur Mallick, Chi Wang, Robert Sim, Subhabrata Mukherjee, Victor Ruhle, Laks V. S. Lakshmanan, and Ahmed Hassan Awadallah.
+\newblock Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing.
+\newblock In \emph{ICLR}, 2024.
+
+\bibitem{llmbandit2025}
+Yang Li.
+\newblock LLM Bandit: Cost-Efficient LLM Generation via Preference-Conditioned Dynamic Routing.
+\newblock \emph{arXiv:2502.02743}, 2025.
+
+\bibitem{mcmahan2017}
+Brendan McMahan, Eider Moore, Daniel Ramage, Seth Hampson, and Blaise Ag\"uera y Arcas.
+\newblock Communication-Efficient Learning of Deep Networks from Decentralized Data.
+\newblock In \emph{AISTATS}, 2017.
+
+\bibitem{mcmahan2018}
+H. Brendan McMahan, Daniel Ramage, Kunal Talwar, and Li Zhang.
+\newblock Learning with Differentially Private Federated Learning.
+\newblock In \emph{ICLR}, 2018. \emph{arXiv:1712.07557}.
+
+\bibitem{abadi2016}
+Martin Abadi, Andy Chu, Ian Goodfellow, H. Brendan McMahan, Ilya Mironov, Kunal Talwar, and Li Zhang.
+\newblock Deep Learning with Differential Privacy.
+\newblock In \emph{ACM CCS}, 2016. \emph{arXiv:1607.00133}.
+
+\bibitem{mironov2017}
+Ilya Mironov.
+\newblock R\'enyi Differential Privacy.
+\newblock In \emph{IEEE CSF}, 2017. \emph{arXiv:1702.07476}.
+
+\bibitem{reimers2019}
+Nils Reimers and Iryna Gurevych.
+\newblock Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks.
+\newblock In \emph{EMNLP-IJCNLP}, 2019.
+
+\end{thebibliography}
+
+\end{document}

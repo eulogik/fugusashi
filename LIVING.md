@@ -78,7 +78,7 @@ The priority chain (similarity → cost → fallback) means we use the smartest 
 **`FederatedRouter`** — Collaborative routing without data sharing:
 
 - Multiple organizations train locally on their own prompts
-- Weight updates are shared with differential privacy noise (σ=0.1)
+- Weight updates are shared with differential privacy noise (σ=6.2, S=1.0)
 - Federated averaging combines updates from ≥3 clients
 - Result: a global router smarter than any single deployment
 - New endpoints: `/v1/federated/register`, `/v1/federated/submit`, `/v1/federated/aggregate`
@@ -251,18 +251,18 @@ fugusashi benchmark -d my_data.jsonl     # Custom dataset
 
 ### Default dataset
 
-20 prompts across categories (code, factual, creative, explanation, general) with expected model labels. Designed to show the difference between cost-based routing and similarity-based routing.
+30 held-out prompts across 6 categories (code, mathematical, creative, factual, explanation, general) with author-specified model labels. It is the released benchmark; the old 20-prompt set was removed because it overlapped the training data.
 
 ### Results
 
-| Metric | Without Training | With Training |
+| Metric | Cost-only | Learned |
 |---|---|---|
-| Accuracy | 70% | **85%** |
-| Code accuracy | 60% | **90%** |
-| Strategy | 100% cost | 60% cost / 40% similarity |
-| Routing latency | <1ms | ~18ms |
+| Accuracy | 36.7% | **80.0%** |
+| Explanation accuracy | 0% | **80%** |
+| Strategy | 100% cost | 100% ensemble(learned) |
+| Routing latency | <1ms | 22ms MPS / 35ms CPU |
 
-Training data improved accuracy by 15 points. The similarity router correctly routes code tasks to capable models while keeping casual chat on free local models.
+The learned router improves accuracy by 43.3 points over cost-only, but a zero-training keyword router reaches 76.7% and kNN over frozen embeddings 83.3% on the same 30 prompts. The benchmark is too small to establish a fine-tuning advantage over strong simple baselines; see the paper.
 
 ### Custom datasets
 
@@ -356,7 +356,7 @@ Custom routing strategies. The interface is already defined (`BaseRouter`). Next
 - Feedback recording integrated into chat completion flow
 - API routes pass router reference for auto-retrain
 - Fixed SimilarityRouter scoring: use max instead of mean, filter by min similarity
-- Accuracy improved: 70% → 85% with training data
+- Accuracy improved: 36.7% → 80.0% on the 30-prompt held-out benchmark (keyword 76.7%, kNN 83.3%)
 - Dashboard added at `/dashboard`
 - Benchmark CLI added (`fugusashi benchmark`)
 
@@ -407,7 +407,7 @@ Custom routing strategies. The interface is already defined (`BaseRouter`). Next
 
 Fugu uses a trained 7B coordinator LLM (TRINITY/Conductor, ICLR 2026) to classify prompts and route them to the optimal model. This works well but requires running a 7B model for every routing decision — expensive and slow (~1-2s per call).
 
-Our bet: a fine-tuned ModernBERT-base (149M params) can match or exceed Fugu's routing accuracy at a fraction of the cost. One forward pass → softmax → best model. No cross-encoder. No LLM overhead. ~22ms median on CPU.
+Our bet: a fine-tuned ModernBERT-base (149M params) can match or exceed Fugu's routing accuracy at a fraction of the cost. One forward pass → softmax → best model. No cross-encoder. No LLM overhead. ~22ms median on MPS (35ms CPU).
 
 ### Architecture
 
@@ -441,7 +441,7 @@ Three model classes trained from seed data:
 
 | Strategy | Accuracy | Avg Latency |
 |----------|----------|-------------|
-| **Learned Router** | **80.0%** (24/30) | **22ms median** |
+| **Learned Router** | **80.0%** (24/30) | **22ms MPS / 35ms CPU median** |
 | Cost-only baseline | 36.7% | 0.01ms |
 
 By category with learned router: code 100%, creative 100%, factual 100%, general 100%, explanation 80%, mathematical 40%.
@@ -454,7 +454,7 @@ The 80% on explanation is an inherent ambiguity — gpt-oss-120b and hermes-3-40
 |-----------|------------------|-----------|
 | Routing mechanism | 7B coordinator LLM | ModernBERT classifier (149M) |
 | Training data | Community preference data | Seed dataset + feedback loop |
-| Latency per route | ~1-2s (LLM inference) | ~22ms median (one forward pass) |
+| Latency per route | ~1-2s (LLM inference) | ~22ms MPS / 35ms CPU median (one forward pass) |
 | Cost per route | $0.001+ (7B LLM) | Free (CPU inference) |
 | Multi-agent orchestration | Via Conductor | GRPO-trained orchestrator |
 | Federated learning | No | Yes (built-in) |
