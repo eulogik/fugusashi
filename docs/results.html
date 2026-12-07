@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidence — Fugusashi</title>
+<meta name="description" content="Every Fugusashi benchmark number, including the baselines that match or beat the learned router, and the DP-FedRouter utility-privacy curve on RouterBench.">
+<link rel="canonical" href="https://eulogik.github.io/fugusashi/results.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.figure{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin:28px 0}
+.figure img{width:100%;display:block;border-radius:8px}
+.figure figcaption{color:var(--text2);font-size:13px;margin-top:10px;text-align:center}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--text2);margin:0 6px 6px 0}
+.note{border-left:3px solid var(--accent);background:var(--surface);padding:16px 20px;border-radius:0 8px 8px 0;color:var(--text2);font-size:14px;margin:24px 0}
+</style>
+</head>
+<body>
+<nav class="nav">
+<div class="nav-inner">
+<a href="index.html" class="nav-logo">Fugu<span>sashi</span></a>
+<div class="nav-links">
+<a href="index.html#features">Features</a>
+<a href="results.html" style="color:var(--text)">Evidence</a>
+<a href="blog.html">Blog</a>
+<a href="index.html#quickstart">Quickstart</a>
+<a href="https://github.com/eulogik/fugusashi" class="nav-cta">⭐ GitHub</a>
+<button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-badge">📊 Reproducible · Open data · Full curves</div>
+<h1>Evidence, including<br><span class="gradient">the parts that don't flatter us.</span></h1>
+<p>Every number in the v1.3 release and the DP-FedRouter benchmark, with the baselines that match or beat us. Data, splits, routing logs, and the harness are linked at the bottom.</p>
+</section>
+
+<section class="section" id="benchmark">
+<h2>The 30-prompt held-out benchmark</h2>
+<p class="subtitle">30 authored prompts, 6 categories × 5, no exact training duplicates. Two close paraphrases are disclosed below.</p>
+<div style="overflow-x:auto;">
+<table class="comparison">
+<thead><tr><th>Method</th><th>Accuracy</th><th>95% CI</th><th>Latency</th></tr></thead>
+<tbody>
+<tr><td>Random (uniform)</td><td>33.3%</td><td>—</td><td>&lt;1ms</td></tr>
+<tr><td>Training majority</td><td>33.3%</td><td>—</td><td>&lt;1ms</td></tr>
+<tr><td>Cost-only</td><td>36.7%</td><td>[21.9, 54.5]</td><td>&lt;1ms</td></tr>
+<tr><td>TF-IDF + logistic regression</td><td>73.3%</td><td>—</td><td>1ms</td></tr>
+<tr><td>Keyword router (zero training)</td><td>76.7%</td><td>[59.1, 88.2]</td><td>0.4ms</td></tr>
+<tr><td><strong>ModernBERT (released model)</strong></td><td><strong>80.0%</strong></td><td>[62.7, 90.5]</td><td>22ms MPS / 35ms CPU</td></tr>
+<tr><td>kNN, frozen MiniLM (k=10)</td><td>83.3%</td><td>[66.4, 92.7]</td><td>12ms</td></tr>
+<tr><td>Always-best (oracle)</td><td>100%</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+The learned router is <strong>not statistically distinguishable</strong> from the keyword router or kNN (Fisher's exact test, p = 1.00). The significant gap is over cost-only (p = 1.4 × 10⁻³), which is a weak baseline in a pool where every model is free. Test-split accuracy is 36/45 = 80.0% [66.2, 89.1], macro F1 0.83.
+</div>
+<p style="color:var(--text2);font-size:14px;">Near-duplicates: “Explain the difference between symmetric and asymmetric encryption” and a training prompt share cosine 0.97; the DNS prompt shares 0.89. Removing both leaves 23/28 = 82.1%. Both are flagged in <a href="https://github.com/eulogik/fugusashi/blob/main/data/routing_log.jsonl">the routing log</a>.</p>
+<figure class="figure">
+<img src="assets/fig2_benchmark_results.png" alt="Held-out benchmark bars with baselines">
+<figcaption>The headline figure includes the keyword and kNN baselines. The learned model is the blue bar; the green bar is a kNN over frozen embeddings.</figcaption>
+</figure>
+</section>
+
+<section class="section" id="federated">
+<h2>DP-FedRouter on RouterBench</h2>
+<p class="subtitle">35,189 prompts, 11 models, 86 tasks, 10 non-IID clients, 70/30 task split. No model inference: RouterBench stores per-prompt outcomes.</p>
+<div class="stats">
+<div class="stat-card"><div class="stat-value">31.3%</div><div class="stat-label">FedAvg best-model accuracy</div></div>
+<div class="stat-card"><div class="stat-value">33.6%</div><div class="stat-label">Centralized (93% retained)</div></div>
+<div class="stat-card"><div class="stat-value">26.4%</div><div class="stat-label">Local-only mean</div></div>
+<div class="stat-card"><div class="stat-value">29.1%</div><div class="stat-label">Cost-only</div></div>
+</div>
+<div style="overflow-x:auto;margin-top:28px;">
+<table class="comparison">
+<thead><tr><th>Method</th><th>Accuracy</th><th>Quality</th><th>Cost vs. cheapest</th><th>Privacy</th></tr></thead>
+<tbody>
+<tr><td>Cost-only</td><td>29.1%</td><td>0.321</td><td>1.00×</td><td>—</td></tr>
+<tr><td>Local-only (mean)</td><td>26.4%</td><td>0.428</td><td>1.82×</td><td>—</td></tr>
+<tr><td>kNN (k=10)</td><td>31.8%</td><td>0.492</td><td>2.00×</td><td>—</td></tr>
+<tr><td>Centralized linear</td><td>33.6%</td><td>0.493</td><td>2.00×</td><td>—</td></tr>
+<tr><td><strong>FedAvg linear</strong></td><td><strong>31.3%</strong></td><td>0.405</td><td><strong>1.15×</strong></td><td>none</td></tr>
+<tr><td>DP-FedAvg, σ=4</td><td>23.1%</td><td>0.518</td><td>3.32×</td><td>ε ≈ 4.1</td></tr>
+<tr><td>DP-FedAvg, σ=8</td><td>22.2%</td><td>0.559</td><td>4.45×</td><td>ε ≈ 2.0</td></tr>
+<tr><td>DP-FedAvg, 20 clients, σ=8</td><td>25.7%</td><td>—</td><td>—</td><td>ε ≈ 2.0</td></tr>
+<tr><td>DP centroid, σ=4</td><td>9.5%</td><td>0.651</td><td>46.29×</td><td>ε ≈ 1.2</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<strong>The result that hurts:</strong> at practical ε, client-level DP erases most of the federation benefit. At 10 clients, ε≈2 is below cost-only (22.2% vs 29.1%). More clients help (25.7% at 20 clients), and weight-space DP beats class-mean statistic DP at comparable budgets. The paper reports the full curve rather than the best point.
+</div>
+<figure class="figure">
+<img src="assets/fig_dp_fedrouter.png" alt="DP utility-privacy frontier on RouterBench">
+<figcaption>Accuracy vs. ε (log scale). Dashed lines are non-private references. Weight-space DP (red) retains more accuracy than statistic-space DP (blue).</figcaption>
+</figure>
+</section>
+
+<section class="section" id="latency">
+<h2>Latency</h2>
+<p class="subtitle">Warm forward passes, Apple M3 Pro, n=60. Device labels matter.</p>
+<div style="overflow-x:auto;">
+<table class="comparison">
+<thead><tr><th>Component</th><th>Median</th><th>P95</th><th>Device</th></tr></thead>
+<tbody>
+<tr><td>ModernBERT router</td><td>22ms</td><td>23ms</td><td>MPS</td></tr>
+<tr><td>ModernBERT router</td><td>34.5ms</td><td>35ms</td><td>CPU</td></tr>
+<tr><td>SimilarityRouter (224-item index)</td><td>12ms</td><td>—</td><td>CPU</td></tr>
+<tr><td>CostRouter</td><td>&lt;1ms</td><td>&lt;1ms</td><td>CPU</td></tr>
+<tr><td>Explanation generation</td><td>0.4ms</td><td>—</td><td>CPU</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="section" id="reproduce">
+<h2>Reproduce it</h2>
+<p class="subtitle">Every number above is generated from the released data and the harness.</p>
+<div class="code-block">
+<span class="prompt"># 1. Install the released package</span><br>
+<span class="cmd">pip install</span> <span class="flag">fugusashi==1.3.1</span><br><br>
+<span class="prompt"># 2. Reproduce the 30-prompt baseline table and routing log</span><br>
+<span class="cmd">python</span> <span class="flag">experiments/reproduce_benchmark.py</span><br><br>
+<span class="prompt"># 3. DP-FedRouter on RouterBench</span><br>
+<span class="cmd">curl -L -o</span> <span class="flag">routerbench_0shot.pkl</span> <span class="flag">https://huggingface.co/datasets/withmartian/routerbench/resolve/main/routerbench_0shot.pkl</span><br>
+<span class="cmd">python</span> <span class="flag">experiments/routerbench/prepare.py --pkl routerbench_0shot.pkl --device cpu</span><br>
+<span class="cmd">python</span> <span class="flag">experiments/routerbench/run.py</span><br>
+<span class="cmd">python</span> <span class="flag">experiments/routerbench/plot.py</span>
+</div>
+</section>
+
+<section class="section" id="links">
+<h2>Data and papers</h2>
+<div class="grid">
+<div class="card"><h3>📊 Dataset</h3><p>90 seed pairs, 134 expanded pairs, 30-prompt benchmark, seed-42 split, routing log, baseline results.</p><p><a href="https://huggingface.co/datasets/eulogik/fugusashi-preferences">HuggingFace</a> · <a href="https://github.com/eulogik/fugusashi/tree/main/data">GitHub</a></p></div>
+<div class="card"><h3>📄 System paper</h3><p>Fugusashi v1.3: corrected benchmark, baselines, federated protocol and analytic ε.</p><p><a href="https://github.com/eulogik/fugusashi/blob/main/paper/main.pdf">PDF</a></p></div>
+<div class="card"><h3>🔐 DP-FedRouter paper</h3><p>Federated and differentially private routing on RouterBench, with the full utility-privacy curve.</p><p><a href="https://github.com/eulogik/fugusashi/blob/main/paper/dp_fedrouter.pdf">PDF</a> · <a href="https://github.com/eulogik/fugusashi/tree/main/experiments/routerbench">Code</a></p></div>
+<div class="card"><h3>🤗 Model</h3><p>Retrained seed-42 ModernBERT router, with alias map and model card.</p><p><a href="https://huggingface.co/eulogik/fugusashi-v1.3">Model</a></p></div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="footer-inner">
+<div class="footer-brand">© 2026 <a href="https://eulogik.com" style="color:var(--accent);font-weight:600;">eulogik</a>. MIT License.</div>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="blog.html">Blog</a>
+<a href="https://github.com/eulogik/fugusashi">GitHub</a>
+<a href="https://pypi.org/project/fugusashi/">PyPI</a>
+</div>
+</div>
+</footer>
+<script>
+function toggleTheme(){
+  const html=document.documentElement;
+  const btn=document.querySelector('.theme-toggle');
+  if(html.getAttribute('data-theme')==='dark'){html.setAttribute('data-theme','light');btn.textContent='☀️'}
+  else{html.setAttribute('data-theme','dark');btn.textContent='🌙'}
+}
+</script>
+</body>
+</html>

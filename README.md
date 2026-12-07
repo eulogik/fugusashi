@@ -15,13 +15,16 @@
 
 # Fugusashi
 
-### Fugu Sashi. Served Free.
+### The LLM router you can audit.
 
-*Fugusashi* (Japanese: 不縛 — "unbound, unrestrained") is an intelligent model orchestration engine and multi-agent orchestrator. Named after *Fugu Sashi* — the famous Japanese pufferfish delicacy — because this router serves up the world's best AI models without the poison of vendor lock-in or the pricing of Sakana Fugu. It automatically picks the best model for each prompt, learns from every request via a CMA-ES coordinator inspired by Sakana's TRINITY paper, and runs entirely on your infrastructure.
+*Fugusashi* (Japanese: 不縛 — "unbound, unrestrained") is an open-source LLM router and multi-agent orchestrator. It picks a model for each prompt, explains the decision, learns from outcomes, and supports privacy-preserving federated training. Open weights, open data, self-hosted, MIT.
 
-**Research contributions:** (1) **Federated routing learning** — multiple organizations collaboratively improve routing without sharing data; (2) **Human-interpretable routing** — every decision comes with a natural language explanation; (3) **Continuous CMA-ES adaptation** — routing weights evolve from outcomes.
+**Research contributions:** (1) **Federated routing learning** with client-level differential privacy; (2) **Human-interpretable routing** — every decision comes with a natural language explanation and override; (3) **an open DP-federated routing benchmark** on RouterBench. We publish the baselines that match or beat us, including the negative DP result.
 
-**Like Sakana Fugu. But Free.** 🐡
+**Open weights. Open data. Measured privacy.** 🐡
+
+[![Evidence](https://img.shields.io/badge/Evidence-results.html-ef4444?style=flat-square)](https://eulogik.github.io/fugusashi/results.html)
+[![Blog](https://img.shields.io/badge/Blog-read-ef4444?style=flat-square)](https://eulogik.github.io/fugusashi/blog.html)
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-ef4444?style=flat-square&logo=huggingface)](https://huggingface.co/spaces/eulogik/fugusashi)
 [![Docs](https://img.shields.io/badge/Docs-eulogik.github.io-red?style=flat-square)](https://eulogik.github.io/fugusashi/)
@@ -30,7 +33,7 @@
 
 *Intelligent model dispatch engine using ModernBERT, CMA-ES evolution, and federated learning — with human-readable explanations and zero cost.*
 
-**[Live Demo](https://huggingface.co/spaces/eulogik/fugusashi) · [Docs](https://eulogik.github.io/fugusashi/) · [PyPI](https://pypi.org/project/fugusashi/) · [GitHub](https://github.com/eulogik/fugusashi) · [HF Model v1.3.0](https://huggingface.co/eulogik/fugusashi-v1.3)**
+**[Live Demo](https://huggingface.co/spaces/eulogik/fugusashi) · [Evidence](https://eulogik.github.io/fugusashi/results.html) · [Blog](https://eulogik.github.io/fugusashi/blog.html) · [Docs](https://eulogik.github.io/fugusashi/) · [PyPI](https://pypi.org/project/fugusashi/) · [GitHub](https://github.com/eulogik/fugusashi) · [HF Model v1.3.1](https://huggingface.co/eulogik/fugusashi-v1.3)**
 
 ---
 

@@ -3,95 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fugusashi — Fugu Sashi. Served Free.</title>
-<meta name="description" content="Fugusashi is the open-source alternative to Sakana AI's Fugu. Like Fugu Sashi, but free. Intelligent model router, multi-agent orchestrator, self-hosting, transparent.">
-<meta name="keywords" content="fugusashi, model router, LLM router, AI orchestrator, open source, Sakana AI, Fugu alternative, multi-agent, self-hosting, local AI, Ollama, LiteLLM">
+<title>Fugusashi — The LLM Router You Can Audit</title>
+<meta name="description" content="Fugusashi is an open-source LLM router with open weights, open data, explanations for every decision, and a measured differential-privacy budget for federated routing.">
+<meta name="keywords" content="fugusashi, model router, LLM router, auditable AI, open source, federated learning, differential privacy, Sakana AI, Fugu alternative, self-hosting, LiteLLM">
 <meta name="author" content="eulogik">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://eulogik.github.io/fugusashi/">
-<meta property="og:title" content="Fugusashi — Fugu Sashi. Served Free.">
-<meta property="og:description" content="Open-source model router with CMA-ES coordinator. Like Sakana Fugu, but free.">
+<meta property="og:title" content="Fugusashi — The LLM Router You Can Audit">
+<meta property="og:description" content="Open weights, open data, explanations, and a measured privacy budget. Routing you can inspect.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eulogik.github.io/fugusashi/">
 <meta property="og:site_name" content="Fugusashi">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fugusashi — Fugu Sashi. Served Free.">
-<meta name="twitter:description" content="Open-source model router with CMA-ES coordinator. Like Sakana Fugu, but free.">
+<meta name="twitter:title" content="Fugusashi — The LLM Router You Can Audit">
+<meta name="twitter:description" content="Open weights, open data, explanations, and a measured privacy budget. Routing you can inspect.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fugusashi","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"Open-source intelligent model router and multi-agent orchestrator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"eulogik","url":"https://eulogik.com"},"sameAs":["https://github.com/eulogik/fugusashi","https://pypi.org/project/fugusashi/","https://huggingface.co/eulogik/fugusashi-v1.3","https://huggingface.co/spaces/eulogik/fugusashi"]}
 </script>
-<style>
-:root{--bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a24;--border:#2a2a3a;--text:#e0e0e8;--text2:#9090a0;--accent:#ef4444;--accent2:#f87171;--accent-dim:rgba(239,68,68,0.15);--green:#4ade80;--yellow:#fbbf24;--red:#ef4444}
-[data-theme="light"]{--bg:#fafafa;--surface:#ffffff;--surface2:#f4f4f6;--border:#e0e0e6;--text:#1a1a24;--text2:#6b6b80;--accent-dim:rgba(239,68,68,0.08)}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background 0.3s,color 0.3s}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.nav{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 0;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
-.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-size:20px;font-weight:700;color:var(--text)}
-.nav-logo span{color:var(--accent)}
-.nav-links{display:flex;gap:24px;align-items:center}
-.nav-links a{color:var(--text2);font-size:14px;font-weight:500}
-.nav-links a:hover{color:var(--text);text-decoration:none}
-.theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
-.theme-toggle:hover{background:var(--accent-dim);border-color:var(--accent)}
-.nav-cta{background:var(--accent);color:#fff!important;padding:8px 16px;border-radius:8px}
-.nav-cta:hover{background:#dc2626;text-decoration:none}
-.hero{max-width:1100px;margin:0 auto;padding:80px 24px;text-align:center}
-.hero-badge{display:inline-block;background:var(--accent-dim);border:1px solid var(--accent);padding:6px 16px;border-radius:20px;font-size:13px;color:var(--accent);margin-bottom:24px;font-weight:600}
-.hero h1{font-size:48px;font-weight:800;line-height:1.1;margin-bottom:16px;color:var(--text)}
-.hero h1 .gradient{background:linear-gradient(135deg,var(--accent),#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:18px;color:var(--text2);max-width:600px;margin:0 auto 32px}
-.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-size:15px;font-weight:600;transition:all 0.2s}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:#dc2626;text-decoration:none;transform:translateY(-1px)}
-.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
-.btn-secondary:hover{background:var(--border);text-decoration:none}
-.section{max-width:1100px;margin:0 auto;padding:60px 24px}
-.section h2{font-size:28px;font-weight:700;margin-bottom:12px;color:var(--text)}
-.section .subtitle{color:var(--text2);font-size:16px;margin-bottom:40px}
-.comparison{width:100%;border-collapse:collapse;background:var(--surface);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
-.comparison th{background:var(--surface2);padding:14px 20px;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text2);border-bottom:1px solid var(--border)}
-.comparison td{padding:14px 20px;border-bottom:1px solid var(--border);font-size:14px}
-.comparison tr:last-child td{border-bottom:none}
-.comparison tr:hover{background:var(--surface2)}
-.check{color:var(--green);font-weight:600}
-.cross{color:var(--text2)}
-.fugu-val{color:var(--text2)}
-.fugusashi-val{color:var(--green);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
-.card h3{font-size:16px;font-weight:600;margin-bottom:8px;color:var(--text)}
-.card p{color:var(--text2);font-size:14px}
-.card-icon{font-size:24px;margin-bottom:12px}
-.arch-diagram{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;font-family:'SF Mono',Monaco,monospace;font-size:13px;line-height:2;overflow-x:auto}
-.arch-diagram .comment{color:var(--text2)}
-.arch-diagram .keyword{color:var(--accent2)}
-.arch-diagram .string{color:var(--green)}
-.arch-diagram .arrow{color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
-.stat-value{font-size:32px;font-weight:800;color:var(--text)}
-.stat-label{font-size:13px;color:var(--text2);margin-top:4px}
-.code-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;font-family:'SF Mono',Monaco,monospace;font-size:13px;line-height:1.8;overflow-x:auto;margin:24px 0}
-.code-block .prompt{color:var(--text2)}
-.code-block .cmd{color:var(--green)}
-.code-block .flag{color:var(--yellow)}
-.feedback-loop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:32px 0}
-.step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;text-align:center;min-width:120px}
-.step-num{font-size:24px;margin-bottom:4px}
-.step-label{font-size:12px;color:var(--text2)}
-.arrow{color:var(--border);font-size:20px}
-.footer{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;margin-top:80px}
-.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.footer-brand{font-size:14px;color:var(--text2)}
-.footer-links{display:flex;gap:24px}
-.footer-links a{color:var(--text2);font-size:14px}
-.footer-links a:hover{color:var(--text)}
-@media(max-width:768px){.hero h1{font-size:32px}.nav-links a:not(.nav-cta){display:none}.comparison{font-size:12px}.comparison th,.comparison td{padding:10px 12px}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav class="nav">
@@ -99,24 +28,23 @@ a:hover{text-decoration:underline}
 <a href="https://eulogik.github.io/fugusashi/" class="nav-logo">Fugu<span>sashi</span></a>
 <div class="nav-links">
     <a href="#features">Features</a>
-    <a href="#comparison">vs Fugu</a>
-    <a href="#coordinator">CMA-ES Coordinator</a>
+    <a href="results.html">Evidence</a>
+    <a href="blog.html">Blog</a>
     <a href="#federated">Federated</a>
     <a href="#explanations">Explanations</a>
     <a href="#quickstart">Quickstart</a>
-<a href="#feedback">Feedback</a>
 <a href="https://github.com/eulogik/fugusashi" class="nav-cta">⭐ GitHub</a>
 <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
 </div>
 </div>
 </nav>
 <section class="hero">
-<div class="hero-badge">⚡ Open Source · MIT · By <a href="https://eulogik.com">eulogik</a></div>
-<h1>Fugu Sashi.<br><span class="gradient">Served Free.</span></h1>
-<p>The open-source model router that learns from every request, runs on your infrastructure, and puts every AI model at your fingertips — better than Sakana Fugu, zero vendor lock-in, zero monthly fees.</p>
+<div class="hero-badge">⚡ Open Source · MIT · Measured privacy</div>
+<h1>The router<br><span class="gradient">you can audit.</span></h1>
+<p>Open weights, open data, explanations for every decision, and a measured differential-privacy budget for federated routing. Route across 100+ providers, run it on your own infrastructure, and see exactly why it chose.</p>
 <div class="hero-buttons">
-<a href="https://github.com/eulogik/fugusashi" class="btn btn-primary">⭐ Star on GitHub</a>
-<a href="#quickstart" class="btn btn-secondary">Get Started →</a>
+<a href="results.html" class="btn btn-primary">📊 See the evidence</a>
+<a href="https://github.com/eulogik/fugusashi" class="btn btn-secondary">⭐ Star on GitHub</a>
 <a href="https://pypi.org/project/fugusashi/" class="btn btn-secondary">📦 PyPI</a>
 </div>
 </section>
@@ -143,17 +71,34 @@ a:hover{text-decoration:underline}
 <tr><td>Architecture</td><td class="fugu-val">Trained 7B coordinator LLM</td><td class="fugusashi-val">CMA-ES evolved weights + ensemble</td></tr>
 <tr><td>Orchestration</td><td class="fugu-val">TRINITY/Conductor (ICLR 2026)</td><td class="fugusashi-val">Rule-based + GRPO learning</td></tr>
 <tr><td>Self-Hosting</td><td class="cross">❌ Cloud-only</td><td class="fugusashi-val">✓ Local-first</td></tr>
-<tr><td>Cost</td><td class="fugu-val">$5-30/M tokens</td><td class="fugusashi-val">✓ Free</td></tr>
+<tr><td>Cost</td><td class="fugu-val">$5-30/M tokens + subscription</td><td class="fugusashi-val">✓ MIT; model API costs depend on provider</td></tr>
 <tr><td>Transparency</td><td class="cross">❌ Black box</td><td class="fugusashi-val">✓ Every decision visible + explained</td></tr>
 <tr><td>Feedback Loop</td><td class="cross">❌ Static</td><td class="fugusashi-val">✓ Learns from your traffic</td></tr>
-<tr><td>Federated Learning</td><td class="cross">❌</td><td class="fugusashi-val">✓ Collaborative routing</td></tr>
+<tr><td>Federated Learning</td><td class="cross">❌</td><td class="fugusashi-val">✓ Client-level DP protocol + open benchmark</td></tr>
 <tr><td>Model Pool</td><td class="fugu-val">Sakana-controlled</td><td class="fugusashi-val">✓ You control (100+ providers)</td></tr>
-<tr><td>EU Availability</td><td class="cross">❌ Blocked (GDPR)</td><td class="fugusashi-val">✓ Available everywhere</td></tr>
+<tr><td>Data Residency</td><td class="fugu-val">Vendor-controlled</td><td class="fugusashi-val">✓ You control</td></tr>
 <tr><td>License</td><td class="fugu-val">Proprietary</td><td class="fugusashi-val">✓ MIT</td></tr>
 </tbody>
 </table>
 </div>
 <p style="text-align:center;color:var(--text2);max-width:700px;margin:24px auto 0;font-size:14px;">Fugu bets on a trained coordinator with frontier models. Fugusashi bets on transparency, self-hosting, and control. Both are valid — pick based on what matters to you.</p>
+</section>
+<section class="section" id="vs-hosted">
+<h2>vs hosted routers</h2>
+<p class="subtitle">OpenRouter's auto/free routers are convenient. They are also opaque. Pick the tradeoff you need.</p>
+<div style="overflow-x:auto;">
+<table class="comparison">
+<thead><tr><th></th><th>OpenRouter auto / free</th><th>Fugusashi</th></tr></thead>
+<tbody>
+<tr><td>Where it runs</td><td class="fugu-val">OpenRouter cloud</td><td class="fugusashi-val">✓ Your infrastructure</td></tr>
+<tr><td>Policy visibility</td><td class="fugu-val">Proprietary; follows platform spend signals</td><td class="fugusashi-val">✓ Open code, explanations, overrides</td></tr>
+<tr><td>Training data</td><td class="fugu-val">Not exposed</td><td class="fugusashi-val">✓ Released (224 examples + benchmark + routing log)</td></tr>
+<tr><td>Privacy</td><td class="fugu-val">No DP guarantee</td><td class="fugusashi-val">✓ Client-level DP protocol with analytic ε</td></tr>
+<tr><td>Model pool</td><td class="fugu-val">OpenRouter catalog</td><td class="fugusashi-val">✓ Any LiteLLM provider (100+)</td></tr>
+<tr><td>Reproducible benchmarks</td><td class="fugu-val">Not published per-prompt</td><td class="fugusashi-val">✓ Data, split, routing log, harness</td></tr>
+</tbody>
+</table>
+</div>
 </section>
 <section class="section" id="quickstart">
 <h2>Quickstart</h2>
@@ -211,18 +156,31 @@ a:hover{text-decoration:underline}
 </div>
 <p style="text-align:center;color:var(--text2);max-width:600px;margin:0 auto;">Outcomes are recorded automatically. After every 10 requests, the similarity router retrains. Over time it learns which prompts work best with which models — without any manual intervention.</p>
 </section>
-<section class="section">
-<h2>Benchmarks</h2>
+<section class="section" id="benchmarks">
+<h2>Benchmarks, with the baselines</h2>
+<p class="subtitle">30 held-out prompts. We report the methods that beat us, too.</p>
 <div class="stats">
-<div class="stat-card"><div class="stat-value">80.0%</div><div class="stat-label">Held-Out Routing Accuracy</div></div>
-<div class="stat-card"><div class="stat-value">76.7%</div><div class="stat-label">Zero-Training Keyword Baseline</div></div>
-<div class="stat-card"><div class="stat-value">22ms</div><div class="stat-label">Median Latency (MPS; 35ms CPU)</div></div>
-<div class="stat-card"><div class="stat-value">100+</div><div class="stat-label">Supported Providers</div></div>
+<div class="stat-card"><div class="stat-value">80.0%</div><div class="stat-label">ModernBERT held-out accuracy</div></div>
+<div class="stat-card"><div class="stat-value">76.7%</div><div class="stat-label">Zero-training keyword router</div></div>
+<div class="stat-card"><div class="stat-value">83.3%</div><div class="stat-label">kNN over frozen embeddings</div></div>
+<div class="stat-card"><div class="stat-value">22ms</div><div class="stat-label">Median latency (MPS; 35ms CPU)</div></div>
 </div>
+<table class="comparison" style="margin-top:32px;">
+<thead><tr><th>Method</th><th>Accuracy</th><th>95% CI</th><th>Latency</th></tr></thead>
+<tbody>
+<tr><td>Random / training majority</td><td>33.3%</td><td>—</td><td>&lt;1ms</td></tr>
+<tr><td>Cost-only</td><td>36.7%</td><td>[21.9, 54.5]</td><td>&lt;1ms</td></tr>
+<tr><td>TF-IDF + logistic regression</td><td>73.3%</td><td>—</td><td>1ms</td></tr>
+<tr><td>Keyword router</td><td>76.7%</td><td>[59.1, 88.2]</td><td>0.4ms</td></tr>
+<tr><td><strong>ModernBERT (ours)</strong></td><td><strong>80.0%</strong></td><td>[62.7, 90.5]</td><td>22ms MPS / 35ms CPU</td></tr>
+<tr><td>kNN, frozen MiniLM</td><td>83.3%</td><td>[66.4, 92.7]</td><td>12ms</td></tr>
+</tbody>
+</table>
+<p style="text-align:center;color:var(--text2);max-width:760px;margin:24px auto 0;font-size:14px;">The learned router is not statistically distinguishable from the keyword router or kNN on this 30-prompt set (Fisher's exact test, p = 1.00). The significant gap is over cost-only (p = 1.4 × 10⁻³), which is a weak baseline when every model is free. Two benchmark prompts are close paraphrases of training prompts; both are disclosed in the released routing log. <a href="results.html">Full evidence and data →</a></p>
 </section>
 <section class="section" id="federated">
 <h2>Federated Routing</h2>
-<p class="subtitle">Collaborative routing without data sharing.</p>
+<p class="subtitle">Collaborative routing without sharing prompts.</p>
 <div class="feedback-loop">
 <div class="step"><div class="step-num">🏥</div><div class="step-label">Hospital A</div></div>
 <div class="arrow">+</div>
@@ -234,7 +192,7 @@ a:hover{text-decoration:underline}
 <div class="arrow">→</div>
 <div class="step"><div class="step-num">🧠</div><div class="step-label">Global Router</div></div>
 </div>
-<p style="text-align:center;color:var(--text2);max-width:600px;margin:0 auto;">Each organization trains locally on their own data. Only weight updates (with differential privacy noise) are shared. The result is a router smarter than any single deployment.</p>
+<p style="text-align:center;color:var(--text2);max-width:760px;margin:0 auto;">On RouterBench (35,189 prompts, 11 models, 10 non-IID clients), federated averaging recovers <strong>93%</strong> of centralized best-model accuracy (31.3% vs 33.6%) and beats the average local-only router (26.4%). Client-level DP at ε≈2 reaches 22.2% (25.7% with 20 clients) — still below cost-only. We publish the full utility–privacy curve, including the result that hurts. <a href="results.html#federated">Read the DP-FedRouter evidence →</a></p>
 </section>
 <section class="section" id="explanations">
 <h2>Human-Interpretable Explanations</h2>
@@ -253,10 +211,12 @@ a:hover{text-decoration:underline}
 </div>
 </section>
 <section class="section" id="paper">
-<h2>Paper</h2>
-<p style="text-align:center;color:var(--text2);">Research contributions: federated routing learning, human-interpretable routing, CMA-ES adaptation.</p>
-<div style="text-align:center;margin-top:16px;">
-<a href="https://github.com/eulogik/fugusashi/blob/main/paper/main.tex" class="btn btn-primary">Read the Paper</a>
+<h2>Research</h2>
+<p style="text-align:center;color:var(--text2);max-width:760px;margin:0 auto;">Two papers: the v1.3 system paper (corrected, with baselines and released data) and the DP-FedRouter benchmark (federated + differential privacy on RouterBench).</p>
+<div class="grid" style="margin-top:28px;">
+<div class="card"><h3>📄 Fugusashi v1.3</h3><p>Federated learned routing with interpretable decisions. 224 training examples, 30-prompt held-out benchmark, keyword/kNN baselines, released data and routing log.</p><p><a href="https://github.com/eulogik/fugusashi/blob/main/paper/main.pdf">PDF</a> · <a href="https://github.com/eulogik/fugusashi/blob/main/paper/main.tex">TeX</a></p></div>
+<div class="card"><h3>🔐 DP-FedRouter</h3><p>An open benchmark for differentially private federated LLM routing on RouterBench. 35,189 prompts, 11 models, non-IID clients, weight-space vs statistic-space DP.</p><p><a href="https://github.com/eulogik/fugusashi/blob/main/paper/dp_fedrouter.pdf">PDF</a> · <a href="https://github.com/eulogik/fugusashi/blob/main/experiments/routerbench/">Code</a></p></div>
+<div class="card"><h3>📊 Data</h3><p>90 seed pairs, 134 expanded pairs, 30-prompt benchmark, seed-42 split, per-prompt routing log, and baseline results.</p><p><a href="https://huggingface.co/datasets/eulogik/fugusashi-preferences">HuggingFace</a> · <a href="https://github.com/eulogik/fugusashi/tree/main/data">GitHub</a></p></div>
 </div>
 </section>
 <section class="section">

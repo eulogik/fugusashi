@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use Fugusashi, please cite the software and the relevant paper."
+title: Fugusashi
+abstract: "An open-source LLM router with learned and federated routing, explainable decisions, and a client-level differential-privacy protocol."
+type: software
+authors:
+  - name: "eulogik"
+    website: "https://eulogik.com"
+repository-code: "https://github.com/eulogik/fugusashi"
+url: "https://eulogik.github.io/fugusashi/"
+license: MIT
+version: 1.3.1
+date-released: "2026-12-07"
+keywords:
+  - llm-routing
+  - model-selection
+  - federated-learning
+  - differential-privacy
+  - modernbert
+  - cma-es
+references:
+  - type: article
+    title: "Fugusashi: Federated Learned LLM Routing with Interpretable Decisions"
+    authors:
+      - name: "eulogik"
+    year: 2026
+    url: "https://github.com/eulogik/fugusashi/blob/main/paper/main.pdf"
+  - type: article
+    title: "DP-FedRouter: An Open Benchmark for Differentially Private Federated LLM Routing"
+    authors:
+      - name: "eulogik"
+    year: 2026
+    url: "https://github.com/eulogik/fugusashi/blob/main/paper/dp_fedrouter.pdf"

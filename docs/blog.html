@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We built an LLM router. Then we benchmarked it honestly. — Fugusashi</title>
+<meta name="description" content="Our 149M router scored 80%. A keyword rule scored 76.7%. A kNN scored 83.3%. We are publishing all three numbers and the DP curve that hurts.">
+<link rel="canonical" href="https://eulogik.github.io/fugusashi/blog.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.prose{max-width:780px;margin:0 auto;padding:0 24px 60px}
+.prose h2{margin:40px 0 12px;font-size:24px;color:var(--text)}
+.prose h3{margin:28px 0 8px;font-size:18px;color:var(--text)}
+.prose p{margin:14px 0;color:var(--text)}
+.prose li{margin:8px 0;color:var(--text)}
+.prose ul{margin:14px 0 14px 24px}
+.prose code{background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:13px}
+.prose pre{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;overflow-x:auto;margin:20px 0}
+.prose pre code{background:none;padding:0}
+.prose table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+.prose th,.prose td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left}
+.prose th{color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.prose blockquote{border-left:3px solid var(--accent);padding-left:18px;color:var(--text2);margin:20px 0}
+.meta{color:var(--text2);font-size:14px;text-align:center;margin-bottom:24px}
+</style>
+</head>
+<body>
+<nav class="nav">
+<div class="nav-inner">
+<a href="index.html" class="nav-logo">Fugu<span>sashi</span></a>
+<div class="nav-links">
+<a href="index.html#features">Features</a>
+<a href="results.html">Evidence</a>
+<a href="blog.html" style="color:var(--text)">Blog</a>
+<a href="index.html#quickstart">Quickstart</a>
+<a href="https://github.com/eulogik/fugusashi" class="nav-cta">⭐ GitHub</a>
+<button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+</div>
+</div>
+</nav>
+
+<section class="hero" style="padding-bottom:24px">
+<div class="hero-badge">📝 Engineering · 8 min read</div>
+<h1>We built an LLM router.<br><span class="gradient">Then we benchmarked it honestly.</span></h1>
+<p class="meta" style="color:var(--text2);font-size:14px">Published 2026-12-07 · eulogik</p>
+</section>
+
+<article class="prose">
+<p>Our 149M-parameter router scored <strong>80.0%</strong> on a 30-prompt held-out benchmark. A 40-line keyword rule scored <strong>76.7%</strong>. A kNN over frozen embeddings scored <strong>83.3%</strong>.</p>
+<p>We are publishing all three numbers.</p>
+<p>That is not the post we expected to write. Here is what happened, what we fixed, and why we think an honest router is more useful than an impressive one.</p>
+
+<h2>The first benchmark was wrong</h2>
+<p>In v1.3.0 we reported 83.3% routing accuracy. The benchmark looked reasonable: 30 prompts, six categories, three free models. Then we checked whether any benchmark prompt appeared in the training data.</p>
+<p>All 30 did. Exact string matches. The 83.3% was memorization, not routing.</p>
+<p>We replaced the benchmark with 30 newly authored prompts, retrained the model with a fixed seed, and re-ran everything. The new held-out accuracy is 80.0% (24/30, Wilson 95% CI [62.7%, 90.5%]). That is a less exciting number. It is also a real one.</p>
+
+<h2>Then we added the baselines we should have run first</h2>
+<p>A held-out score only means something relative to the alternatives. So we ran the cheap ones:</p>
+<table>
+<thead><tr><th>Method</th><th>Accuracy</th><th>95% CI</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Random (uniform)</td><td>33.3%</td><td>—</td><td>1 of 3 classes</td></tr>
+<tr><td>Training majority</td><td>33.3%</td><td>—</td><td>always gpt-oss</td></tr>
+<tr><td>Cost-only</td><td>36.7%</td><td>[21.9, 54.5]</td><td>all models free; one model picked for 29/30 prompts</td></tr>
+<tr><td>TF-IDF + logistic regression</td><td>73.3%</td><td>—</td><td>same 224 training examples</td></tr>
+<tr><td><strong>Keyword router</strong></td><td><strong>76.7%</strong></td><td>[59.1, 88.2]</td><td>zero training, ~0.4 ms</td></tr>
+<tr><td><strong>ModernBERT (ours)</strong></td><td><strong>80.0%</strong></td><td>[62.7, 90.5]</td><td>149M params, 22 ms MPS</td></tr>
+<tr><td><strong>kNN, frozen MiniLM</strong></td><td><strong>83.3%</strong></td><td>[66.4, 92.7]</td><td>no fine-tuning, 12 ms</td></tr>
+</tbody>
+</table>
+<p>The learned router is <strong>not statistically distinguishable</strong> from the keyword rule or the kNN (Fisher's exact test, p = 1.00 in both cases). It is significantly better than cost-only (p = 1.4 × 10⁻³), but cost-only is a weak baseline when every model costs $0.</p>
+<p>We also found that two benchmark prompts are close paraphrases of training prompts (cosine 0.97 and 0.89). Removing both leaves 23/28 (82.1%), so they do not drive the result — but we disclose them in the released routing log rather than hide behind an exact-string check.</p>
+
+<h2>What the benchmark actually measures</h2>
+<p>The labels are author-specified category policies: code and math go to gpt-oss, creative/factual/general go to LFM, explanations go to Hermes. That makes the task closer to six-way topic classification than to measuring which model writes the best answer.</p>
+<p>A 30-prompt topic-classification benchmark cannot tell you whether a 149M encoder is necessary. It can tell you whether the system is wired correctly, and it can catch leakage. Ours did both. We are keeping it because it is small, fast, reproducible, and now honestly reported. We are not pretending it is a leaderboard.</p>
+
+<h2>The part that is actually interesting: federation</h2>
+<p>The more useful question is not “can a classifier learn six topics?” It is “can organizations improve a router together without sharing prompts?”</p>
+<p>We built an open harness on <a href="https://huggingface.co/datasets/withmartian/routerbench">RouterBench</a>: 35,189 prompts, 11 models, 86 tasks, split 70/30 by task. We partitioned the tasks into 10 deliberately non-IID clients and compared centralized, local-only, and federated training.</p>
+<table>
+<thead><tr><th>Method</th><th>Best-model accuracy</th><th>Quality</th><th>Cost vs. cheapest</th></tr></thead>
+<tbody>
+<tr><td>Cost-only</td><td>29.1%</td><td>0.321</td><td>1.00×</td></tr>
+<tr><td>Local-only (mean of client routers)</td><td>26.4%</td><td>0.428</td><td>1.82×</td></tr>
+<tr><td>kNN (k=10)</td><td>31.8%</td><td>0.492</td><td>2.00×</td></tr>
+<tr><td>Centralized linear</td><td>33.6%</td><td>0.493</td><td>2.00×</td></tr>
+<tr><td><strong>FedAvg linear</strong></td><td><strong>31.3%</strong></td><td><strong>0.405</strong></td><td><strong>1.15×</strong></td></tr>
+<tr><td>DP-FedAvg, ε ≈ 2.0</td><td>22.2%</td><td>0.559</td><td>4.45×</td></tr>
+</tbody>
+</table>
+<p>Federation recovers <strong>93%</strong> of centralized accuracy and beats the average local-only router by <strong>4.9 points</strong>. It also buys quality cheaply: FedAvg improves selected-model quality from 0.321 to 0.405 at only 1.15× the cheapest cost.</p>
+<p>Then we added client-level differential privacy: clip each client's update to L2 norm 1.0 and add Gaussian noise calibrated to the clipping norm, with Rényi-DP accounting.</p>
+<p>At ε ≈ 2, accuracy drops to 22.2% — <strong>below the cost-only baseline</strong>. With 20 clients it improves to 25.7%, on par with local-only but still below cost-only. This is the result we most want people to see. At practical privacy budgets, the current generation of client-level DP erases most of the federation benefit on this benchmark. More clients help. Weight-space DP is more robust than class-mean statistic DP. But “federated + DP” is not free, and anyone claiming otherwise should show the curve.</p>
+
+<h2>Why we are still shipping</h2>
+<p>Because the alternative is worse.</p>
+<p>OpenRouter now ships <code>openrouter/auto</code> and <code>openrouter/free</code>: convenient, hosted, and opaque. You cannot see the routing policy, audit the training data, self-host it, or attach a privacy guarantee to it. That is a reasonable product for many people. It is not the only thing people need.</p>
+<p>Fugusashi is for the cases where you need to know:</p>
+<ul>
+<li><strong>Open weights and open data.</strong> The model, the 224 training examples, the 30-prompt benchmark, the split, and the per-prompt routing log are all in the repo and on HuggingFace.</li>
+<li><strong>A router you can run yourself.</strong> OpenAI-compatible server, local models via Ollama, or any LiteLLM provider.</li>
+<li><strong>Explanations and overrides.</strong> Every decision includes the prompt analysis, confidence, alternatives, and a feedback path.</li>
+<li><strong>A privacy story with a number.</strong> The federated protocol has client-level DP and an analytic ε. The DP-FedRouter paper reports where it helps and where it does not.</li>
+<li><strong>No “first” claims.</strong> Federated routing was introduced concurrently by Askin et al. (NeurIPS 2026). We cite them and build on the setting.</li>
+</ul>
+
+<h2>What we are asking for</h2>
+<p>If you run a router in production, run the baselines. A keyword rule and a kNN are cheap and embarrassingly strong on small prompt sets. If your learned router does not beat them, say so.</p>
+<p>If you work on federated or private routing, use the harness. It is offline (RouterBench stores per-model outcomes), reproducible, and the DP curves are generated from a single <code>results.json</code>. Beat our numbers.</p>
+<p>If you need an auditable router, try Fugusashi. If you need the best possible routing accuracy and do not care about auditability, use a hosted router. We would rather you pick the right tool than pick ours for the wrong reason.</p>
+
+<h2>Reproduce it</h2>
+<pre><code>pip install fugusashi==1.3.1
+python experiments/reproduce_benchmark.py
+
+# DP-FedRouter on RouterBench
+python experiments/routerbench/prepare.py --pkl routerbench_0shot.pkl
+python experiments/routerbench/run.py
+python experiments/routerbench/plot.py</code></pre>
+<p>Code: <a href="https://github.com/eulogik/fugusashi">github.com/eulogik/fugusashi</a><br>
+Data: <a href="https://huggingface.co/datasets/eulogik/fugusashi-preferences">huggingface.co/datasets/eulogik/fugusashi-preferences</a><br>
+Model: <a href="https://huggingface.co/eulogik/fugusashi-v1.3">huggingface.co/eulogik/fugusashi-v1.3</a><br>
+Papers: <a href="https://github.com/eulogik/fugusashi/blob/main/paper/main.pdf">system</a> and <a href="https://github.com/eulogik/fugusashi/blob/main/paper/dp_fedrouter.pdf">DP-FedRouter</a></p>
+<p>If the honest version is useful to you, star the repo or send us a benchmark you want us to run. That is the signal we are optimizing for now.</p>
+</article>
+
+<footer class="footer">
+<div class="footer-inner">
+<div class="footer-brand">© 2026 <a href="https://eulogik.com" style="color:var(--accent);font-weight:600;">eulogik</a>. MIT License.</div>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="results.html">Evidence</a>
+<a href="https://github.com/eulogik/fugusashi">GitHub</a>
+<a href="https://pypi.org/project/fugusashi/">PyPI</a>
+</div>
+</div>
+</footer>
+<script>
+function toggleTheme(){
+  const html=document.documentElement;
+  const btn=document.querySelector('.theme-toggle');
+  if(html.getAttribute('data-theme')==='dark'){html.setAttribute('data-theme','light');btn.textContent='☀️'}
+  else{html.setAttribute('data-theme','dark');btn.textContent='🌙'}
+}
+</script>
+</body>
+</html>
