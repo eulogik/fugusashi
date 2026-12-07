@@ -53,14 +53,21 @@ Paper: `paper/dp_fedrouter.pdf`; tables are generated from
 - `ruff check src/ tests/ experiments/`: clean.
 - `paper/main.pdf` and `paper/dp_fedrouter.pdf` compile with tectonic.
 
-## Pending (needs account access)
+## Published
 
-- **PyPI 1.3.1**: the tag-triggered trusted-publisher exchange failed
-  (`invalid-publisher`; no matching publisher and no API token available).
-  Configure the `eulogik/fugusashi` trusted publisher on PyPI (environment
-  `pypi`, workflow `ci.yml`) and re-run the publish job / re-tag.
-  Until then, `pip install fugusashi` still serves 1.3.0 with the old leaked
-  benchmark.
-- **HuggingFace**: the supplied token expired. The updated model card, data
-  files, and `model_aliases.json` are staged locally; re-upload with a fresh
-  token (`data/*.jsonl`, `hf-models/fugusashi-v1.3/README.md`).
+- **PyPI 1.3.1**: `https://pypi.org/project/fugusashi/1.3.1/` (wheel verified
+  to contain the 30 held-out prompts, the σ=6.2 clip-then-noise DP code, and
+  the seed-42 split).
+- **HuggingFace**: model card, `model_aliases.json`, figures, dataset files,
+  and the Space package code are updated.
+  - https://huggingface.co/eulogik/fugusashi-v1.3
+  - https://huggingface.co/datasets/eulogik/fugusashi-preferences
+
+## Note on the tag workflow
+
+The tag-triggered trusted-publisher exchange failed (`invalid-publisher`), so
+1.3.1 was uploaded manually with a project API token. For future automated
+releases, add a PyPI trusted publisher for `eulogik/fugusashi` (workflow
+`ci.yml`, environment `pypi`) and add `environment: pypi` to the publish job;
+the current GitHub token lacks `workflow` scope, so that change must be pushed
+with a token that has it.
