@@ -116,7 +116,7 @@ color: blue
 
 **An open-source, federated-learning-ready intelligent model orchestration engine** — selects the best LLM for every prompt with human-readable explanations, zero cost, and full privacy.
 
-> "Like Sakana Fugu. But Free." 🐡
+> "Open weights. Open data. Measured privacy." 🐡
 
 ---
 

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eulogik.github.io/fugusashi/sitemap.xml
